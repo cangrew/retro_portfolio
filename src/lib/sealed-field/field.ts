@@ -1,15 +1,13 @@
 /**
- * Sealed Field: the site's generative piece.
+ * Sealed Field: the site's generative piece. Memory drawn as weather.
  *
- * Memory drawn as weather. Each cell is a byte, lit or dark by ordered
- * dithering of a slow noise field. The grid is cut into cache lines; a second
- * field decides which lines are sealed (encrypted). A sealed line shows no
- * weather, only a keystream: a hash of the seed, the cell's address and the
- * line's write counter. When the counter ticks the whole line re-rolls, as
- * counter-mode encryption does on every write.
+ * Each cell is a byte, lit or dark by ordered dithering of a slow noise field.
+ * The grid is cut into cache lines; a second field decides which lines are
+ * sealed (encrypted). A sealed line shows no weather, only a keystream: a hash
+ * of the seed, the cell's address and the line's write counter. When the
+ * counter ticks the whole line re-rolls, as counter mode does on every write.
  *
- * Pure and deterministic: a seed, an address and a moment give the same cell
- * everywhere, so the field can be tested and held still for reduced motion.
+ * Pure and deterministic, so it can be tested and held still for reduced motion.
  */
 
 export interface FieldParams {
@@ -72,9 +70,8 @@ function smoothstep(from: number, to: number, v: number): number {
 
 /** The data itself: a slow weather of broad masses, FLOOR..1. */
 function plaintext(p: FieldParams, x: number, y: number, t: number): number {
-  const u = x * p.scale;
-  const v = y * p.scale;
-  const n = fbm(p.seed, u + t * p.drift, v - t * p.drift * 0.35) + 0.16 * Math.sin(u * 1.3 + v * 0.8 - t * p.drift * 3);
+  const [u, v, d] = [x * p.scale, y * p.scale, t * p.drift];
+  const n = fbm(p.seed, u + d, v - d * 0.35) + 0.16 * Math.sin(u * 1.3 + v * 0.8 - d * 3);
   return FLOOR + (1 - FLOOR) * smoothstep(0.34, 0.78, n);
 }
 

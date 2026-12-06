@@ -14,15 +14,11 @@ function cells(p: FieldParams, t = T, open = false) {
 const share = (list: number[], ...kinds: number[]) => list.filter((k) => kinds.includes(k)).length / list.length;
 
 describe("hash", () => {
-  it("returns the same value in [0, 1) for the same inputs", () => {
-    const a = hash(7, 3, 5, 9);
-    expect(a).toBe(hash(7, 3, 5, 9));
-    expect(a).toBeGreaterThanOrEqual(0);
-    expect(a).toBeLessThan(1);
-  });
-
-  it("changes when any input changes", () => {
+  it("returns the same value in [0, 1) for the same inputs, and another when any input changes", () => {
     const base = hash(7, 3, 5, 9);
+    expect(base).toBe(hash(7, 3, 5, 9));
+    expect(base).toBeGreaterThanOrEqual(0);
+    expect(base).toBeLessThan(1);
     expect(new Set([base, hash(8, 3, 5, 9), hash(7, 4, 5, 9), hash(7, 3, 6, 9), hash(7, 3, 5, 10)]).size).toBe(5);
   });
 });
