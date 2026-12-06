@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Build output, and agent skills installed in the repo, are not site code.
+  { ignores: [".next/**", ".agents/**", ".claude/**", ".taste-skill/**", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
