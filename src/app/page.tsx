@@ -9,7 +9,7 @@ import { Section } from "@/components/ui/section";
 import { KeyValue } from "@/components/ui/key-value";
 import { Kbd } from "@/components/ui/kbd";
 import { RowList } from "@/components/ui/row-list";
-import { rowClass, rowMuted, rowSubtle } from "@/components/ui/row-styles";
+import { rowClass, rowMuted, rowSubtle, tapLink } from "@/components/ui/row-styles";
 import { Category } from "@/components/content/category";
 import { SealedField } from "@/components/content/sealed-field";
 import { SocialLinks } from "@/components/content/social-links";
@@ -96,6 +96,9 @@ function Hero() {
       <Section title="at a glance" className="animate-enter self-center [--enter-step:3]">
         <KeyValue items={HERO.highlights} className="gap-y-2" />
       </Section>
+
+      {/* The rule between the introduction and the resume is the page's one effect. */}
+      <SealedField className="lg:col-span-2" />
     </header>
   );
 }
@@ -118,17 +121,15 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
 
       <Hero />
-      {/* The rule between the introduction and the resume is the page's one effect. */}
-      <SealedField className="mt-8" />
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="min-w-0 space-y-12">
 
-          <Section id="experience" title="experience" className="scroll-mt-28">
+          <Section id="experience" title="experience">
             <Entries entries={EXPERIENCE} />
           </Section>
 
-          <Section id="research" title="research" meta={`${publications.length} publication${publications.length === 1 ? "" : "s"}`} className="scroll-mt-28">
+          <Section id="research" title="research" meta={`${publications.length} publication${publications.length === 1 ? "" : "s"}`}>
             <ol className="space-y-4">
               {publications.map((pub) => (
                 <li key={pub.title} className="space-y-0.5">
@@ -157,12 +158,12 @@ export default function HomePage() {
             </ol>
           </Section>
 
-          <Section id="projects" title="projects" meta={`${projects.length} of ${allProjects.length}`} className="scroll-mt-28">
+          <Section id="projects" title="projects" meta={`${projects.length} of ${allProjects.length}`}>
             <RowList>
               {projects.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/projects/${p.slug}`} className={`${rowClass} grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_6.5rem]`}>
-                    <span className="truncate font-medium">{p.title}</span>
+                    <span className="font-medium sm:truncate">{p.title}</span>
                     <span className={`truncate text-xs sm:text-sm ${rowMuted}`}>{p.description}</span>
                     <Category category={p.category} className="hidden text-right text-xs group-focus-visible:text-accent-fg sm:block" />
                   </Link>
@@ -170,31 +171,31 @@ export default function HomePage() {
               ))}
             </RowList>
             <p className="mt-3 text-xs text-fg-subtle">
-              <Link href="/projects">all projects</Link> <Kbd>2</Kbd>
+              <Link href="/projects" className={tapLink}>all projects</Link> <Kbd className="max-md:hidden">2</Kbd>
             </p>
           </Section>
 
 
           {posts.length > 0 && (
-            <Section id="writing" title="writing" meta={`${posts.length} of ${allPosts.length}`} className="scroll-mt-28">
+            <Section id="writing" title="writing" meta={`${posts.length} of ${allPosts.length}`}>
               <RowList>
                 {posts.map((p) => (
                   <li key={p.slug}>
                     <Link href={`/blog/${p.slug}`} className={`${rowClass} grid grid-cols-[6.5rem_minmax(0,1fr)]`}>
                       <span className={rowSubtle}>{p.date.slice(0, 10)}</span>
-                      <span className="truncate">{p.title}</span>
+                      <span className="sm:truncate">{p.title}</span>
                     </Link>
                   </li>
                 ))}
               </RowList>
               <p className="mt-3 text-xs text-fg-subtle">
-                <Link href="/blog">all posts</Link> <Kbd>3</Kbd>
+                <Link href="/blog" className={tapLink}>all posts</Link> <Kbd className="max-md:hidden">3</Kbd>
               </p>
             </Section>
           )}
 
           {/* The hero covers the work; this is the rest of the person. */}
-          <Section id="about" title="outside the lab" className="scroll-mt-28">
+          <Section id="about" title="outside the lab">
             <p className="max-w-prose leading-relaxed text-fg-muted">
               I came to the PhD straight from my bachelor&apos;s. Outside research I play classical and electric guitar
               (metal and hardcore, mostly), read a lot of science fiction, and keep up with philosophy and religion.
@@ -204,10 +205,10 @@ export default function HomePage() {
         </div>
 
         <aside className="min-w-0 space-y-12">
-          <Section id="education" title="education" className="scroll-mt-28">
+          <Section id="education" title="education">
             <Entries entries={EDUCATION} />
           </Section>
-          <Section id="skills" title="skills" className="scroll-mt-28">
+          <Section id="skills" title="skills">
             <KeyValue items={SKILLS} />
           </Section>
         </aside>

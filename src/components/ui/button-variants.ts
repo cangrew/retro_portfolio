@@ -7,6 +7,8 @@ import { cva } from "class-variance-authority";
 export const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap select-none",
+    // Phones: every button is at least 44px tall.
+    "max-md:min-h-11",
     "font-mono font-medium leading-none rounded-none border no-underline",
     "transition-[color,background-color,border-color,transform] duration-fast ease-out",
     // Step up on hover, sink on press. Reduced motion keeps the color change only.
@@ -35,7 +37,7 @@ export const buttonVariants = cva(
         sm: "h-7 px-2.5 text-xs",
         md: "h-9 px-3.5 text-sm",
         lg: "h-11 px-5 text-base",
-        icon: "size-9 p-0 text-sm",
+        icon: "size-9 p-0 text-sm max-md:min-w-11",
       },
       /** Wraps the label in brackets, like a TUI button: [ run ]. */
       bracketed: {

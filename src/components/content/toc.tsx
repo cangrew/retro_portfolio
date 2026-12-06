@@ -12,7 +12,7 @@ export function TableOfContents({ entries, className }: { entries: TocEntry[]; c
             <a
               href={`#${e.id}`}
               className={cn(
-                "block py-0.5 no-underline hover:text-fg",
+                "block py-0.5 no-underline hover:text-fg max-md:py-3",
                 e.depth === 3 ? "text-xs text-fg-subtle" : "text-fg-muted",
               )}
             >
