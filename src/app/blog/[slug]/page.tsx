@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <>
             {/* Small screens: collapsed above the post, so the text comes first. */}
             <details className="order-first border border-line text-sm xl:hidden">
-              <summary className="cursor-pointer select-none px-3 py-2 text-fg-muted hover:bg-chrome">
+              <summary className="cursor-pointer select-none px-3 py-2 text-fg-muted hover:bg-chrome max-md:py-3">
                 contents <span className="text-fg-subtle">({toc.length})</span>
               </summary>
               <TableOfContents entries={toc} className="px-3 pb-3 pt-1" />
