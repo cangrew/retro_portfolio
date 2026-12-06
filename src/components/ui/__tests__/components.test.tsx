@@ -10,6 +10,7 @@ import { KeyValue } from "../key-value";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../tabs";
 import { Dialog, DialogContent, DialogDescription, DialogTrigger } from "../dialog";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../menu";
+import { buttonVariants } from "../button-variants";
 
 describe("Button", () => {
   it("renders a native button with variant classes", () => {
@@ -158,5 +159,14 @@ describe("Menu", () => {
     await userEvent.click(screen.getByRole("button", { name: "sort" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "date" }));
     expect(picked).toBe("date");
+  });
+});
+
+describe("button motion", () => {
+  it("steps up on hover and sinks on press, only when motion is allowed", () => {
+    const classes = buttonVariants().split(" ");
+    expect(classes).toContain("motion-safe:hover:-translate-y-px");
+    expect(classes).toContain("motion-safe:active:translate-y-px");
+    expect(classes.filter((c) => c.includes("translate")).every((c) => c.startsWith("motion-safe:"))).toBe(true);
   });
 });

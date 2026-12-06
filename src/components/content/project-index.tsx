@@ -32,7 +32,7 @@ function ProjectEntry({ p }: { p: ProjectSummary }) {
     <li className="min-w-0">
       <Link
         href={`/projects/${p.slug}`}
-        className="group -mx-2 flex h-full min-w-0 flex-col gap-2 px-2 py-3 text-fg no-underline outline-none hover:bg-chrome hover:no-underline focus-visible:bg-chrome focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent"
+        className="group -mx-2 flex h-full min-w-0 flex-col gap-2 px-2 py-3 text-fg no-underline outline-none transition-[color,background-color,border-color,transform] duration-fast ease-out motion-safe:hover:-translate-y-0.5 hover:bg-chrome hover:no-underline focus-visible:bg-chrome focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent"
       >
         {p.thumbnail && (
           // Thumbnails are author content of unknown size.

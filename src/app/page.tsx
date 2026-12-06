@@ -46,11 +46,11 @@ function Entries({ entries }: { entries: Entry[] }) {
 /**
  * The first screen: who Andres is, where, what he does and how much
  * experience he has, with the links to reach him. Everything else on the
- * page expands on one of these lines.
+ * page expands on one of these lines. Its blocks enter once, in reading order.
  */
 function Hero() {
   return (
-    <header className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+    <header data-enter className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
       <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start">
         <Image
           src={portrait}
@@ -59,10 +59,10 @@ function Hero() {
           height={128}
           priority
           sizes="128px"
-          className="size-24 shrink-0 border border-line-strong object-cover sm:size-32"
+          className="size-24 shrink-0 animate-enter border border-line-strong object-cover sm:size-32"
         />
         <div className="min-w-0 space-y-4">
-          <div className="space-y-2">
+          <div className="animate-enter space-y-2">
             <h1 className="text-3xl font-bold text-fg sm:text-4xl">{HERO.name}</h1>
             <p className="text-lg text-accent">
               {HERO.role}
@@ -76,12 +76,12 @@ function Hero() {
               </span>
             </p>
           </div>
-          <p className="max-w-prose leading-relaxed text-fg-muted">{HERO.summary}</p>
-          <SocialLinks primary="email" />
+          <p className="max-w-prose animate-enter leading-relaxed text-fg-muted [--enter-step:1]">{HERO.summary}</p>
+          <SocialLinks primary="email" className="animate-enter [--enter-step:2]" />
         </div>
       </div>
 
-      <Section title="at a glance" className="self-center">
+      <Section title="at a glance" className="animate-enter self-center [--enter-step:3]">
         <KeyValue items={HERO.highlights} className="gap-y-2" />
       </Section>
     </header>
