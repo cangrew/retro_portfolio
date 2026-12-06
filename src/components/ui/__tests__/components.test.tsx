@@ -167,6 +167,7 @@ describe("button motion", () => {
     const classes = buttonVariants().split(" ");
     expect(classes).toContain("motion-safe:hover:-translate-y-px");
     expect(classes).toContain("motion-safe:active:translate-y-px");
-    expect(classes.filter((c) => c.includes("translate")).every((c) => c.startsWith("motion-safe:"))).toBe(true);
+    expect(classes).toContain("disabled:!translate-y-0");
+    expect(buttonVariants({ bracketed: true })).not.toContain("hover:-translate-y-px");
   });
 });

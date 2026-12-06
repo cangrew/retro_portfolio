@@ -9,7 +9,6 @@ import { getAllProjects } from "@/util/mdx";
 import { getAllBlogPosts } from "@/util/blog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HERO, SITE } from "@/data/profile";
-import { pageMeta } from "@/util/meta";
 import { PALETTES } from "@/design-system/tokens";
 
 export const metadata: Metadata = {
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
     default: SITE.title,
     template: `%s | ${SITE.name}`,
   },
-  ...pageMeta({ description: SITE.description, path: "/" }),
+  description: SITE.description,
   authors: [{ name: HERO.name, url: SITE.url }],
   robots: {
     index: true,

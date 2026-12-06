@@ -26,7 +26,8 @@ export function sealAt(elapsed: number, rest: number): number {
 /**
  * The Sealed Field as a band: weather in the clear, keystream where a cache
  * line is sealed, and the pointer as an enclave that lifts the seal one line
- * at a time. Decorative; it draws nothing a reader needs.
+ * at a time. Decorative; it draws nothing a reader needs. Size it with `rows`:
+ * padding or a border on the canvas would squash the drawing.
  *
  * The loop runs only while the band is on screen in a visible tab. Under
  * reduced motion it draws one still frame, and still answers the pointer.
@@ -42,8 +43,12 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const css = getComputedStyle(canvas);
     const inks = INKS.map((ink) => (ink ? `rgb(${css.getPropertyValue(`--color-${ink[0]}`)} / ${ink[1]})` : ""));
-    const start = performance.now();
+    // The opening starts when the band is first seen, not when it mounts below the fold.
+    let start: number | null = null;
     let cols = 0;
+    // Device pixels per CSS pixel. Cell edges round to whole device pixels, so they stay sharp at 125% and 150% scaling.
+    let scale = 1;
+    const edge = (cell: number) => Math.round(cell * CELL * scale);
     let kinds = new Uint8Array(0);
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
@@ -52,8 +57,10 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
     let onScreen = false;
 
     const draw = (now: number) => {
-      const t = reduce ? STILL_T : (now - start) / 1000;
-      const p = { ...DEFAULT_FIELD, sealed: reduce ? sealed : sealAt(now - start, sealed) };
+      const elapsed = now - (start ?? now);
+      const t = reduce ? STILL_T : elapsed / 1000;
+      const p = { ...DEFAULT_FIELD, sealed: reduce ? sealed : sealAt(elapsed, sealed) };
+      const gap = Math.max(1, Math.round(scale));
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           // The enclave opens whole cache lines, never part of one.
@@ -62,11 +69,14 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
           kinds[y * cols + x] = cellAt(p, x, y, t, open);
         }
       }
-      ctx.clearRect(0, 0, cols * CELL, rows * CELL);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let kind = 1; kind < inks.length; kind++) {
         ctx.fillStyle = inks[kind];
         for (let i = 0; i < kinds.length; i++) {
-          if (kinds[i] === kind) ctx.fillRect((i % cols) * CELL, Math.floor(i / cols) * CELL, CELL - 1, CELL - 1);
+          if (kinds[i] !== kind) continue;
+          const x = i % cols;
+          const y = Math.floor(i / cols);
+          ctx.fillRect(edge(x), edge(y), edge(x + 1) - edge(x) - gap, edge(y + 1) - edge(y) - gap);
         }
       }
       dirty = false;
@@ -88,17 +98,23 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
       if (reduce) resume();
     };
 
-    const resize = new ResizeObserver(() => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cols = Math.ceil(canvas.clientWidth / CELL);
+    const resize = new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      const width = entry.contentRect.width;
+      if (width === 0) return;
+      // The exact device-pixel box where the browser reports it; it also fires when the display scale changes.
+      const box = entry.devicePixelContentBoxSize?.[0];
+      scale = box ? box.inlineSize / width : window.devicePixelRatio || 1;
+      canvas.width = box ? box.inlineSize : Math.round(width * scale);
+      canvas.height = box ? box.blockSize : Math.round(rows * CELL * scale);
+      cols = Math.ceil(width / CELL);
       kinds = new Uint8Array(cols * rows);
-      canvas.width = canvas.clientWidth * dpr;
-      canvas.height = rows * CELL * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      invalidate();
+      // Setting the size clears the bitmap: redraw now, before this frame paints.
+      draw(performance.now());
     });
-    const visibility = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
+    const visibility = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen) start ??= performance.now();
       resume();
     });
     const onMove = (e: PointerEvent) => {
@@ -111,7 +127,12 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
       invalidate();
     };
 
-    resize.observe(canvas);
+    try {
+      resize.observe(canvas, { box: "device-pixel-content-box" });
+    } catch {
+      // Safari has no device-pixel box; the content box and devicePixelRatio do.
+      resize.observe(canvas);
+    }
     visibility.observe(canvas);
     document.addEventListener("visibilitychange", resume);
     canvas.addEventListener("pointermove", onMove);

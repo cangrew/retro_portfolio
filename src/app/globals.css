@@ -44,8 +44,12 @@
     text-decoration-color: rgb(var(--color-accent) / 0.45);
     text-underline-offset: 3px;
   }
-  a:hover { color: rgb(var(--color-ansi-cyan)); text-decoration-color: currentColor; }
-  a, button {
+  /* Only where a pointer can hover, so the color does not stick after a tap. */
+  @media (hover: hover) {
+    a:hover { color: rgb(var(--color-ansi-cyan)); text-decoration-color: currentColor; }
+  }
+  /* Plain text links ease; rows, tabs and buttons set their own transitions, or none. */
+  a:not([class]) {
     transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
   }
 

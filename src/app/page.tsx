@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { getAllProjects } from "@/util/mdx";
 import { getAllBlogPosts } from "@/util/blog";
 import { getAllPublications } from "@/util/publications";
+import { pageMeta } from "@/util/meta";
 import { Section } from "@/components/ui/section";
 import { KeyValue } from "@/components/ui/key-value";
 import { Kbd } from "@/components/ui/kbd";
@@ -29,6 +30,9 @@ const PERSON = {
   affiliation: { "@type": "CollegeOrUniversity", name: HERO.org },
   sameAs: LINKS.filter((l) => l.kind === "github" || l.kind === "linkedin").map((l) => l.href),
 };
+
+// Here and not in the layout: pages without their own metadata (404, /design) must not inherit the homepage's canonical URL.
+export const metadata = pageMeta({ description: SITE.description, path: "/" });
 
 const byDate = <T extends { date: string }>(a: T, b: T) => new Date(b.date).getTime() - new Date(a.date).getTime();
 

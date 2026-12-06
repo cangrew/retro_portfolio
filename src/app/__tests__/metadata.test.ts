@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import sitemap from "../sitemap";
+import sitemap, { lastModified } from "../sitemap";
 import robots from "../robots";
 import { SITE } from "@/data/profile";
 import { getAllBlogPosts } from "@/util/blog";
@@ -20,6 +20,12 @@ describe("sitemap", () => {
     expect(urls).toHaveLength(4 + getAllProjects().length + getAllBlogPosts().length);
     // content/projects/portfolio.mdx is a draft.
     expect(urls).not.toContain(`${SITE.url}/projects/portfolio`);
+  });
+
+  it("leaves out a date that is missing or malformed", () => {
+    expect(lastModified("2025-04-01")?.toISOString()).toBe("2025-04-01T00:00:00.000Z");
+    expect(lastModified("")).toBeUndefined();
+    expect(lastModified("soon")).toBeUndefined();
   });
 
   it("is named in robots.txt", () => {
