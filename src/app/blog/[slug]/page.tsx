@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllBlogPosts, getBlogPost } from "@/util/blog";
+import { pageMeta } from "@/util/meta";
 import { tableOfContents } from "@/util/toc";
 import MarkdownContent from "@/components/md-content";
 import { PageHeader } from "@/components/content/page-header";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return { title: "Post Not Found" };
-  return { title: post.title, description: post.description };
+  return pageMeta({ title: post.title, description: post.description, path: `/blog/${post.slug}`, article: { date: post.date, tags: post.tags } });
 }
 
 function formatDate(date: string) {

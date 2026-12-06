@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import { jetbrainsMono } from "@/lib/fonts";
@@ -8,13 +8,18 @@ import type { SearchIndex } from "@/components/shell/site-map";
 import { getAllProjects } from "@/util/mdx";
 import { getAllBlogPosts } from "@/util/blog";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { HERO, SITE } from "@/data/profile";
+import { pageMeta } from "@/util/meta";
+import { PALETTES } from "@/design-system/tokens";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "andresddelgado.com",
-    template: "%s | andresddelgado.com",
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
   },
-  description: "Portfolio Website",
+  ...pageMeta({ description: SITE.description, path: "/" }),
+  authors: [{ name: HERO.name, url: SITE.url }],
   robots: {
     index: true,
     follow: true,
@@ -27,6 +32,9 @@ export const metadata: Metadata = {
     },
   },
 };
+
+/** The browser's own chrome takes the page background. */
+export const viewport: Viewport = { themeColor: PALETTES.dark.canvas, colorScheme: "dark" };
 
 /** What the command palette can jump to: published MDX content only, read at build time. */
 function searchIndex(): SearchIndex {

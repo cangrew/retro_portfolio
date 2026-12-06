@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { TableOfContents } from "@/components/content/toc";
 import { tableOfContents } from "@/util/toc";
 import { ExternalLink, Github } from "lucide-react";
+import { pageMeta } from "@/util/meta";
 
 export function generateStaticParams() {
   return getAllProjects().map((p) => ({ slug: p.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return { title: "Project Not Found" };
-  return { title: project.title, description: project.description };
+  return pageMeta({ title: project.title, description: project.description, path: `/projects/${project.slug}` });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

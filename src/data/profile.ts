@@ -27,6 +27,15 @@ export const HERO = {
   ],
 } as const;
 
+/** What search engines and link previews show. The apex domain redirects to www. */
+export const SITE = {
+  url: "https://www.andresddelgado.com",
+  name: "andresddelgado.com",
+  title: `${HERO.name} | ${HERO.role}`,
+  description:
+    "PhD student in computer architecture at the University of Central Florida. Research on what confidential computing costs: memory encryption, trusted execution and persistent memory over CXL.",
+} as const;
+
 /** Social and contact links. `kind` picks the icon; the order is the order on the page. */
 export const LINKS = [
   { label: "email", kind: "email", display: "andresdaviddelgado@gmail.com", href: "mailto:andresdaviddelgado@gmail.com" },

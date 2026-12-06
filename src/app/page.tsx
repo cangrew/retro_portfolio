@@ -13,10 +13,22 @@ import { rowClass, rowMuted, rowSubtle } from "@/components/ui/row-styles";
 import { Category } from "@/components/content/category";
 import { SealedField } from "@/components/content/sealed-field";
 import { SocialLinks } from "@/components/content/social-links";
-import { EDUCATION, EXPERIENCE, HERO, SKILLS, type Entry } from "@/data/profile";
+import { EDUCATION, EXPERIENCE, HERO, LINKS, SITE, SKILLS, type Entry } from "@/data/profile";
 import portrait from "@/public/profile1.jpg";
 
 const OWNER = "Andres Delgado";
+
+/** Who the site is about, for search engines (schema.org Person). */
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: HERO.name,
+  url: SITE.url,
+  image: `${SITE.url}/og.png`,
+  jobTitle: HERO.role,
+  affiliation: { "@type": "CollegeOrUniversity", name: HERO.org },
+  sameAs: LINKS.filter((l) => l.kind === "github" || l.kind === "linkedin").map((l) => l.href),
+};
 
 const byDate = <T extends { date: string }>(a: T, b: T) => new Date(b.date).getTime() - new Date(a.date).getTime();
 
@@ -103,6 +115,7 @@ export default function HomePage() {
   return (
     <main>
       <Analytics />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
 
       <Hero />
       {/* The rule between the introduction and the resume is the page's one effect. */}

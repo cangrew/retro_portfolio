@@ -1,8 +1,13 @@
 import { getAllProjects } from "@/util/mdx";
 import { PageHeader } from "@/components/content/page-header";
 import { ProjectIndex } from "@/components/content/project-index";
+import { pageMeta } from "@/util/meta";
 
-export const metadata = { title: "Projects" };
+export const metadata = pageMeta({
+  title: "Projects",
+  description: "Simulators, systems work and websites by Andres Delgado: cache and branch prediction simulators, persistent memory benchmarks, and client projects.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   const projects = getAllProjects()
