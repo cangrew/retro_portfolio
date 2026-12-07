@@ -65,7 +65,7 @@ export const PALETTES: Record<ThemeName, ColorPalette> = {
     overlay: "#18181b",
     fg: "#cdd6f4",
     "fg-muted": "#a6adc8",
-    "fg-subtle": "#9399b2",
+    "fg-subtle": "#989eb6",
     line: "#313244",
     "line-strong": "#62657d",
     accent: "#1793d1",

@@ -12,6 +12,7 @@ import { TableOfContents } from "@/components/content/toc";
 import { tableOfContents } from "@/util/toc";
 import { ExternalLink, Github } from "lucide-react";
 import { pageMeta } from "@/util/meta";
+import { tapLink } from "@/components/ui/row-styles";
 
 export function generateStaticParams() {
   return getAllProjects().map((p) => ({ slug: p.slug }));
@@ -59,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <main className="space-y-10">
       <div className="space-y-3">
         <p className="text-sm">
-          <Link href="/projects">← projects</Link>
+          <Link href="/projects" className={tapLink}>← projects</Link>
         </p>
         <PageHeader
           title={project.title}

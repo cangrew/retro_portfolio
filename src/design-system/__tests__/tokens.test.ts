@@ -30,6 +30,13 @@ describe("palettes", () => {
       }
     });
 
+    it("body text passes AAA (7:1) on canvas in the dark theme, the one the site ships", () => {
+      if (theme !== "dark") return;
+      for (const name of ["fg", "fg-muted", "fg-subtle"] as const) {
+        expect(contrastRatio(p[name], p.canvas), name).toBeGreaterThanOrEqual(7);
+      }
+    });
+
     it("accent passes AA on every surface, so it works for links", () => {
       for (const surface of SURFACES) {
         expect(contrastRatio(p.accent, p[surface]), `accent on ${surface}`).toBeGreaterThanOrEqual(4.5);

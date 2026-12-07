@@ -16,6 +16,9 @@
     background-color: rgb(var(--color-canvas));
     color: rgb(var(--color-fg));
     scroll-behavior: smooth;
+    /* Keep a focused or targeted element clear of the sticky menu and the fixed key hints. */
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: calc(var(--statusbar) + 1.5rem);
   }
 
   body {

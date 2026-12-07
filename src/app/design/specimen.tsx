@@ -39,7 +39,7 @@ export function DesignSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 space-y-5">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-2 space-y-5">
       <div className="space-y-2">
         <h2 id={`${id}-title`} className="text-xl font-bold text-fg">
           {title}

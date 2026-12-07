@@ -18,7 +18,7 @@ export function MobileDrawer({ className }: { className?: string }) {
       <Drawer.Trigger
         aria-label="Open navigation"
         className={cn(
-          "inline-flex h-9 items-center border border-line px-2 text-sm text-accent hover:border-line-strong",
+          "inline-flex h-11 min-w-11 items-center justify-center border border-line px-2 text-sm text-accent hover:border-line-strong",
           className,
         )}
       >
@@ -58,7 +58,7 @@ export function MobileDrawer({ className }: { className?: string }) {
                           aria-current={active ? "page" : undefined}
                           onClick={() => setDrawerOpen(false)}
                           className={cn(
-                            "flex items-center justify-between px-3 py-2.5 text-sm no-underline",
+                            "flex items-center justify-between px-3 py-3 text-sm no-underline",
                             active ? "bg-accent font-bold text-accent-fg" : "text-fg hover:bg-chrome",
                           )}
                         >

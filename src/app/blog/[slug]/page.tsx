@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/content/page-header";
 import { TableOfContents } from "@/components/content/toc";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
+import { tapLink } from "@/components/ui/row-styles";
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
@@ -41,7 +42,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <main className="space-y-8">
       <div className="space-y-4">
         <p className="text-sm">
-          <Link href="/blog">← blog</Link>
+          <Link href="/blog" className={tapLink}>← blog</Link>
         </p>
         <PageHeader title={post.title}>{post.description}</PageHeader>
         <p className="text-sm text-fg-subtle">

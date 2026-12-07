@@ -5,7 +5,7 @@ import Link from "next/link";
 import { RowList } from "@/components/ui/row-list";
 import { Section } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
-import { rowClass, rowSubtle } from "@/components/ui/row-styles";
+import { rowClass, rowSubtle, tapLink } from "@/components/ui/row-styles";
 import { FilterChips } from "./filter-chips";
 
 export interface PostSummary {
@@ -51,9 +51,6 @@ export function BlogIndex({ posts }: { posts: PostSummary[] }) {
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div className="min-w-0 space-y-12">
-        <p className="sr-only" aria-live="polite">
-          {tag ? `${shown.length} posts tagged ${tag}` : ""}
-        </p>
         {latest && (
           <Section title={tag ? "newest match" : "latest"}>
             <article className="space-y-3">
@@ -76,7 +73,7 @@ export function BlogIndex({ posts }: { posts: PostSummary[] }) {
                 </ul>
               )}
               <p className="pt-1 text-sm">
-                <Link href={`/blog/${latest.slug}`}>
+                <Link href={`/blog/${latest.slug}`} className={tapLink}>
                   read post<span className="sr-only">: {latest.title}</span> <span aria-hidden>→</span>
                 </Link>
               </p>
@@ -103,6 +100,10 @@ export function BlogIndex({ posts }: { posts: PostSummary[] }) {
         ))}
 
         {shown.length === 0 && <p className="text-sm text-fg-muted">No posts on that topic.</p>}
+        {/* Last, so the column's spacing does not push the first section down. */}
+        <p className="sr-only" aria-live="polite">
+          {tag ? `${shown.length} posts tagged ${tag}` : ""}
+        </p>
       </div>
 
       {topics.length > 0 && (

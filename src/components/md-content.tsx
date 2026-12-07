@@ -29,7 +29,7 @@ function languageOf(children: ReactNode): string | undefined {
 
 function Heading({ as: Tag, id, className, children }: { as: "h2" | "h3" | "h4"; id?: string; className: string; children: ReactNode }) {
   return (
-    <Tag id={id} className={`group/heading scroll-mt-28 ${className}`}>
+    <Tag id={id} className={`group/heading scroll-mt-4 ${className}`}>
       {children}
       {id && (
         <a

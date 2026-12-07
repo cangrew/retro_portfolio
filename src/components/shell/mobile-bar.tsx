@@ -23,7 +23,7 @@ export function MobileBar() {
         type="button"
         aria-label="Open command palette"
         onClick={() => setPaletteOpen(true)}
-        className="inline-flex h-9 items-center border border-line px-2 text-sm text-accent hover:border-line-strong"
+        className="inline-flex h-11 min-w-11 items-center justify-center border border-line px-2 text-sm text-accent hover:border-line-strong"
       >
         [:]
       </button>
