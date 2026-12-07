@@ -62,6 +62,7 @@ export default {
       maxWidth: {
         content: "var(--content-max)",
         prose: "var(--prose-max)",
+        reading: "var(--reading-max)",
       },
       borderRadius: RADII,
       boxShadow: {
