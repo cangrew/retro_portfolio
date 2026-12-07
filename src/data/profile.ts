@@ -50,9 +50,9 @@ export const EXPERIENCE: Entry[] = [
     where: "UCF, Orlando FL",
     date: "May 2024 – present",
     bullets: [
-      "Mastered the gem5 architecture simulator for full-system simulation.",
-      "Contributed to Linux-based simulation frameworks for the CXL interconnect.",
-      "Developed Linux modules for persistent memory management in CXL systems.",
+      "Model memory encryption and trusted execution in gem5 full-system simulations, run at scale on Azure.",
+      "Contribute to Linux-based simulation frameworks for the CXL interconnect.",
+      "Write Linux kernel modules that manage persistent memory in CXL systems.",
     ],
   },
   {
@@ -60,9 +60,9 @@ export const EXPERIENCE: Entry[] = [
     where: "Findway Solutions, Orlando FL",
     date: "May 2023 – present",
     bullets: [
-      "Designed a commissions system that improved data accessibility and efficiency.",
+      "Designed the commissions system the company runs on.",
       "Led the migration from Excel to a database.",
-      "Maintained IT operations across the organization.",
+      "Maintain IT operations across the organization.",
     ],
   },
 ];

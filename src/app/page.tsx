@@ -105,7 +105,8 @@ function Hero() {
 
 /**
  * The whole site in one page, like an extended resume: who Andres is, what
- * the research is about, the main projects, work history and the latest posts.
+ * the research is about, the main projects, work history, the latest posts
+ * and, last, how to get in touch.
  * Projects and Blog have their own pages for the full lists.
  */
 export default function HomePage() {
@@ -213,6 +214,19 @@ export default function HomePage() {
           </Section>
         </aside>
       </div>
+
+      {/* The page ends the way it began: with a way to reach him. */}
+      <Section id="contact" title="contact" className="mt-12">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <p className="max-w-prose text-fg-muted">Email is the fastest way to reach me. I usually reply within one to three business days.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <SocialLinks only={["email"]} primary="email" />
+            <p className="text-xs text-fg-subtle">
+              <Link href="/contact" className={tapLink}>all channels</Link> <Kbd className="max-md:hidden">4</Kbd>
+            </p>
+          </div>
+        </div>
+      </Section>
     </main>
   );
 }
