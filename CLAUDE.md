@@ -14,7 +14,7 @@ npm run build:content # Build contentlayer2 content (currently unused, see below
 
 ## Architecture
 
-Personal portfolio site for Andres Delgado (andresddelgado.com) -- Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 3.
+Personal portfolio site for Andres Delgado (andresddelgado.com) -- Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 3.
 
 ### Content System
 
@@ -61,7 +61,7 @@ The terminal design system is the root of every page; see `/design` for the live
 - Class strings that server components need (`buttonVariants`, `rowClass`) live in files without "use client" (`button-variants.ts`, `row-styles.ts`). Importing a value from a "use client" module into a server component gives a client reference, not the value.
 - `tokens.test.ts` enforces WCAG AA contrast for every text color.
 - Style: borrow the component style of TUI tools (panels with the title set into the border, accent border on the focused panel, the menu as a top panel of tabs, key hints along the bottom). Never fake app chrome such as window controls or imitation git panels.
-- Sealed Field (`src/lib/sealed-field/field.ts`, drawn by `content/sealed-field.tsx`) is the site's one generative piece: memory as dithered weather, with cache lines sealed into a keystream that re-rolls on every write, and the pointer as an enclave that lifts the seal. It is the band under the homepage hero. Keep it to one per page, token colors only, no caption. The algorithm is pure and seeded; change its look there, with tests.
+- Sealed Field (`src/lib/sealed-field/field.ts`, drawn by `content/sealed-field.tsx`) is the site's one generative piece: memory as dithered weather, with cache lines sealed into a keystream that re-rolls on every write, and the pointer as an enclave that lifts the seal. It is the band under the homepage hero, and fully sealed on the 404 page; `/design#field` shows its states. Keep it to one per page, token colors only, no caption. The algorithm is pure and seeded; change its look there, with tests.
 - Motion explains state and stays short: buttons step up 1px on hover and sink on press, linked cards lift 2px, the homepage hero's blocks enter once in reading order (`animate-enter` with `[--enter-step:n]`). Durations come from `DURATIONS` in the tokens. Moves sit behind `motion-safe:`; hover styles apply only where a pointer can hover (`hoverOnlyWhenSupported`). No scroll-triggered reveals.
 - Inside a pane, split content with `Section` (a rule with the title set in), list things with `RowList` rows and a `bg-chrome` header row, and show facts with `KeyValue`. No nested boxes, cards, bevels, glows, marquees, shell-prompt headings or `[x]` corners; popups close with esc, shown as a hint in the bottom border.
 

@@ -3,8 +3,9 @@ import { THEMES } from "@/design-system/tokens";
 import { PageHeader } from "@/components/content/page-header";
 import { Pane } from "@/components/ui/pane";
 import MarkdownContent from "@/components/md-content";
+import { SealedField } from "@/components/content/sealed-field";
 import { ComponentGallery } from "./component-gallery";
-import { DesignSection } from "./specimen";
+import { DesignSection, Specimen } from "./specimen";
 import {
   ColorSection,
   LayoutSection,
@@ -26,6 +27,7 @@ const CONTENTS = [
   { id: "layout", label: "spacing and layout" },
   { id: "surfaces", label: "borders, radii, shadows" },
   { id: "motion", label: "motion" },
+  { id: "field", label: "sealed field" },
   { id: "components", label: "components" },
   { id: "content", label: "post and project content" },
 ];
@@ -58,6 +60,13 @@ uint64_t set = (addr >> offset_bits) & (num_sets - 1);
 
 [^1]: Footnotes collect at the end of the post.
 `;
+
+/** The field at rest, with nothing sealed, and fully sealed (the 404 page). */
+const FIELD_STATES = [
+  { label: "at rest: the homepage hero", code: "<SealedField />", sealed: undefined },
+  { label: "all clear: weather only", code: "<SealedField sealed={0} />", sealed: 0 },
+  { label: "all sealed: the 404 page", code: "<SealedField sealed={1} />", sealed: 1 },
+];
 
 const PRINCIPLES = [
   ["One typeface", "JetBrains Mono with ligatures, for headings, body and UI alike."],
@@ -111,6 +120,33 @@ export default function DesignPage() {
       <LayoutSection />
       <SurfaceSection />
       <MotionSection />
+
+      <DesignSection
+        id="field"
+        title="Sealed Field"
+        intro={
+          <>
+            <p>
+              The site&apos;s one generative piece: memory drawn as weather. Each cell is a byte, lit by ordered dithering
+              of a slow noise field. Cache lines that are sealed show a keystream instead, and re-roll whenever their
+              write counter ticks. Move the pointer over a band to open an enclave: the seal lifts a whole line at a time.
+            </p>
+            <p className="mt-2">
+              Use it once per page, as a band, never behind text. It takes its colors from the tokens (accent, line-strong,
+              fg), needs no caption, stops off screen and holds one still frame under reduced motion. The algorithm is{" "}
+              <code className="text-fg">src/lib/sealed-field/field.ts</code>: pure, seeded and tested.
+            </p>
+          </>
+        }
+      >
+        <div className="space-y-6">
+          {FIELD_STATES.map(({ label, code, sealed }) => (
+            <Specimen key={label} label={label} code={code}>
+              <SealedField sealed={sealed} rows={8} />
+            </Specimen>
+          ))}
+        </div>
+      </DesignSection>
 
       <DesignSection
         id="components"

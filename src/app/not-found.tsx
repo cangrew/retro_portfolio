@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/content/page-header";
+import { SealedField } from "@/components/content/sealed-field";
 import { buttonVariants } from "@/components/ui/button-variants";
 
 export default function NotFound() {
@@ -18,6 +19,8 @@ export default function NotFound() {
       <p className="text-xs text-fg-subtle">
         or press <span className="text-accent">:</span> to search
       </p>
+      {/* Fully sealed: there is nothing here to read. */}
+      <SealedField sealed={1} rows={8} />
     </main>
   );
 }

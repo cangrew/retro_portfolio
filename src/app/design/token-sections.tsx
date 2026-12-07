@@ -250,6 +250,15 @@ export function SurfaceSection() {
   );
 }
 
+/** Where motion is used. Anything else should stay still. */
+const MOTION_RULES = [
+  "Buttons step up 1px on hover and sink 1px on press.",
+  "Linked cards lift 2px on hover; list rows only change color.",
+  "The homepage hero enters once on load, in reading order, 60ms apart (animate-enter with --enter-step).",
+  "The Sealed Field opens from fully sealed on load. Nothing else moves on its own, and nothing moves because the page scrolled.",
+  "Moves sit behind motion-safe; hover styles apply only where a pointer can hover.",
+];
+
 export function MotionSection() {
   return (
     <DesignSection
@@ -263,6 +272,13 @@ export function MotionSection() {
         </p>
       }
     >
+      <ul className="max-w-prose list-['-_'] space-y-1 pl-5 text-sm text-fg-muted marker:text-fg-subtle">
+        {MOTION_RULES.map((rule) => (
+          <li key={rule} className="pl-1">
+            {rule}
+          </li>
+        ))}
+      </ul>
       <PaneGrid cols={2}>
         <Pane title="durations" padding="none">
           <ul className="divide-y divide-line text-xs">
