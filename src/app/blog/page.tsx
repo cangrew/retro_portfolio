@@ -1,8 +1,13 @@
 import { getAllBlogPosts } from "@/util/blog";
 import { PageHeader } from "@/components/content/page-header";
 import { BlogIndex } from "@/components/content/blog-index";
+import { pageMeta } from "@/util/meta";
 
-export const metadata = { title: "Blog" };
+export const metadata = pageMeta({
+  title: "Blog",
+  description: "Notes on computer architecture, hardware security and the tools around them.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const posts = getAllBlogPosts()

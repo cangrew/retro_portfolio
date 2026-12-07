@@ -37,6 +37,7 @@ Four tabs: home, projects, blog, contact. Less is more: a visitor should get the
 - `/projects`, `/projects/[slug]` -- All published projects in a two-column grid by category with a category filter (`project-index.tsx`); detail pages are SSG via `generateStaticParams`
 - `/blog`, `/blog/[slug]` -- Newest post featured, the rest by year, topics as filters (`blog-index.tsx`); posts get a contents list and older/newer links
 - `/contact` -- Contact channels as icon links. Social links everywhere come from `LINKS` in `profile.ts` and the icons in `content/social-links.tsx`
+- Every page builds its title, description, canonical URL and share tags with `pageMeta()` (`src/util/meta.ts`); site-wide values are `SITE` in `profile.ts`. The share picture is `public/og.png`. `sitemap.ts` and `robots.ts` list the published content.
 - `/about`, `/research`, `/resume` and `/brain` were folded into the homepage; `next.config.ts` redirects them. `/design` is the unlisted design-system reference.
 
 ### Key Components

@@ -2,8 +2,13 @@ import { PageHeader } from "@/components/content/page-header";
 import { Section } from "@/components/ui/section";
 import { LINK_ICONS, LINK_NAMES, externalProps, isExternal } from "@/components/content/social-links";
 import { LINKS } from "@/data/profile";
+import { pageMeta } from "@/util/meta";
 
-export const metadata = { title: "Contact" };
+export const metadata = pageMeta({
+  title: "Contact",
+  description: "Email, GitHub, LinkedIn and resume for Andres Delgado.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
