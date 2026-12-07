@@ -50,7 +50,7 @@ describe("cellAt", () => {
     expect(lit).toBeLessThan(0.55);
   });
 
-  it.each([1, 64, 1793, 2024, 99999])("never leaves the band empty, sealed or clear (seed %i)", (seed) => {
+  it.each([1, 64, 1793, 1801, 2024, 99999])("never leaves the band empty, sealed or clear (seed %i)", (seed) => {
     expect(share(cells({ ...DEFAULT_FIELD, seed, sealed: 0 }), Cell.plain)).toBeGreaterThan(0.08);
     expect(share(cells({ ...DEFAULT_FIELD, seed }), Cell.plain, Cell.cipher, Cell.fresh)).toBeGreaterThan(0.15);
   });
