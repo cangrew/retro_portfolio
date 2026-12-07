@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
       </div>
 
-      <div className="grid gap-10 border-t border-line pt-6 xl:grid-cols-[minmax(0,1fr)_var(--rail)]">
+      <div className={cn("grid gap-10 border-t border-line pt-6", hasToc && "xl:grid-cols-[minmax(0,1fr)_var(--rail)]")}>
         <article className="min-w-0 max-w-prose">
           <MarkdownContent markdown={post.content} />
         </article>
