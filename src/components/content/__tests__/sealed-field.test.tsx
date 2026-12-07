@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { SealedField, sealAt } from "../sealed-field";
 
@@ -22,5 +22,47 @@ describe("SealedField", () => {
     expect(canvas).toHaveAttribute("aria-hidden", "true");
     expect(canvas).toHaveStyle({ height: "50px" });
     expect(() => unmount()).not.toThrow();
+  });
+});
+
+describe("SealedField lifecycle", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("draws as soon as it is sized, loops only while on screen, and cleans up", () => {
+    const ctx = { fillRect: vi.fn(), clearRect: vi.fn(), fillStyle: "" };
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+    const observers: { run: (entries: object[]) => void; disconnect: ReturnType<typeof vi.fn> }[] = [];
+    class FakeObserver {
+      observe = vi.fn();
+      disconnect = vi.fn();
+      constructor(public run: (entries: object[]) => void) {
+        observers.push(this);
+      }
+    }
+    vi.stubGlobal("ResizeObserver", FakeObserver);
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    const request = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(7);
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
+
+    const { unmount } = render(<SealedField rows={4} />);
+    const [resize, visibility] = observers;
+
+    resize.run([{ contentRect: { width: 200 } }]);
+    expect(ctx.fillRect).toHaveBeenCalled();
+    expect(request).not.toHaveBeenCalled();
+
+    visibility.run([{ isIntersecting: true }]);
+    expect(request).toHaveBeenCalledTimes(1);
+    visibility.run([{ isIntersecting: false }]);
+    expect(cancel).toHaveBeenLastCalledWith(7);
+    expect(request).toHaveBeenCalledTimes(1);
+
+    unmount();
+    expect(resize.disconnect).toHaveBeenCalled();
+    expect(visibility.disconnect).toHaveBeenCalled();
   });
 });

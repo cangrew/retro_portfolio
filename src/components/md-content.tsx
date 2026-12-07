@@ -34,7 +34,7 @@ function Heading({ as: Tag, id, className, children }: { as: "h2" | "h3" | "h4";
       {id && (
         <a
           href={`#${id}`}
-          className="ml-2 text-fg-subtle no-underline opacity-0 transition-opacity duration-fast hover:text-accent focus-visible:opacity-100 group-hover/heading:opacity-100"
+          className="ml-2 text-fg-subtle no-underline opacity-0 transition-opacity duration-fast hover:text-accent focus-visible:opacity-100 group-hover/heading:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <span aria-hidden>#</span>
           <span className="sr-only">Link to this section</span>

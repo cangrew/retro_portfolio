@@ -13,6 +13,12 @@ export const rowClass =
 export const rowMuted = "text-fg-muted group-focus-visible:text-accent-fg";
 /** A short link that stands alone ("all posts", "← blog"): 44px tall on phones, so a thumb can hit it. */
 export const tapLink = "max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:gap-x-[1ch]";
+/**
+ * A linked card lifts 2px on hover. The strip under it keeps the pointer on the
+ * card while it is raised, so hovering its bottom edge does not make it flicker.
+ */
+export const cardLift =
+  "relative transition-[color,background-color,border-color,transform] duration-fast ease-out motion-safe:hover:-translate-y-0.5 after:absolute after:inset-x-0 after:top-full after:h-0.5 after:content-['']";
 /** Metadata in a row: dates, counts. */
 export const rowSubtle = "text-fg-subtle group-focus-visible:text-accent-fg";
 

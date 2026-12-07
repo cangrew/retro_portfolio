@@ -11,8 +11,8 @@ export const buttonVariants = cva(
     "max-md:min-h-11",
     "font-mono font-medium leading-none rounded-none border no-underline",
     "transition-[color,background-color,border-color,transform] duration-fast ease-out",
-    // Step up on hover, sink on press. Reduced motion keeps the color change only.
-    "motion-safe:hover:-translate-y-px motion-safe:active:translate-y-px",
+    // Sink on press. Reduced motion keeps the color change only; a disabled button never moves.
+    "motion-safe:active:translate-y-px disabled:!translate-y-0 data-[disabled]:!translate-y-0",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:cursor-not-allowed disabled:opacity-50 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
     "[&_svg]:size-4 [&_svg]:shrink-0",
@@ -42,7 +42,9 @@ export const buttonVariants = cva(
       /** Wraps the label in brackets, like a TUI button: [ run ]. */
       bracketed: {
         true: "before:content-['['] before:text-fg-subtle after:content-[']'] after:text-fg-subtle",
-        false: "",
+        // Step up 1px on hover. The 1px strip under the button keeps the pointer on it while raised
+        // (no flicker at its bottom edge); a bracketed button needs ::after for its bracket, so it stays put.
+        false: "relative motion-safe:hover:-translate-y-px after:absolute after:inset-x-0 after:top-full after:h-px after:content-['']",
       },
     },
     compoundVariants: [
