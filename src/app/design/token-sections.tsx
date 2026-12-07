@@ -254,7 +254,7 @@ export function SurfaceSection() {
 const MOTION_RULES = [
   "Buttons step up 1px on hover and sink 1px on press.",
   "Linked cards lift 2px on hover; list rows only change color.",
-  "The homepage hero enters once on load, in reading order, 60ms apart (animate-enter with --enter-step).",
+  "The homepage hero enters each time the page opens, in reading order, 60ms apart (animate-enter with --enter-step).",
   "The Sealed Field opens from fully sealed on load. Nothing else moves on its own, and nothing moves because the page scrolled.",
   "Moves sit behind motion-safe; hover styles apply only where a pointer can hover.",
 ];

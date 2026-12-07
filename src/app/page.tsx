@@ -221,7 +221,7 @@ export default function HomePage() {
 
       {/* The page ends the way it began: with a way to reach him. */}
       <Section id="contact" title="contact" className="mt-12">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <p className="max-w-prose text-fg-muted">Email is the fastest way to reach me. I usually reply within one to three business days.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <SocialLinks only={["email"]} primary="email" />

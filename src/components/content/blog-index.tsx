@@ -57,11 +57,12 @@ export function BlogIndex({ posts }: { posts: PostSummary[] }) {
               <p className="text-sm text-fg-subtle">
                 <time dateTime={latest.date.slice(0, 10)}>{formatDate(latest.date)}</time> · {latest.readingTime} min read
               </p>
-              <h2 className="text-balance text-xl font-bold leading-snug sm:text-2xl">
+              {/* An h3: it sits under the section's h2, and stays a step below the page's h1. */}
+              <h3 className="text-balance text-xl font-bold leading-snug">
                 <Link href={`/blog/${latest.slug}`} className="text-fg no-underline hover:text-accent">
                   {latest.title}
                 </Link>
-              </h2>
+              </h3>
               {latest.description && <p className="max-w-prose leading-relaxed text-fg-muted">{latest.description}</p>}
               {latest.tags.length > 0 && (
                 <ul className="flex flex-wrap gap-1.5" aria-label="Tags">

@@ -44,9 +44,9 @@ function ProjectEntry({ p }: { p: ProjectSummary }) {
           <span className="min-w-0 truncate font-bold group-hover:text-accent group-focus-visible:text-accent">{p.title}</span>
           <span className="shrink-0 text-xs text-fg-subtle">{p.date.slice(0, 4)}</span>
         </span>
-        <span className="line-clamp-2 text-sm leading-relaxed text-fg-muted">{p.description}</span>
+        <span className="text-sm leading-relaxed text-fg-muted">{p.description}</span>
         {p.tags.length > 0 && (
-          <span className="mt-auto truncate text-xs text-fg-subtle">
+          <span className="mt-auto text-xs text-fg-subtle">
             {p.tags.slice(0, 4).map((t, i) => (
               <span key={t}>
                 {i > 0 && <span aria-hidden> · </span>}
