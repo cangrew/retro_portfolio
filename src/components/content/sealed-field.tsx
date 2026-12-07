@@ -40,7 +40,9 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Read live: a visitor can turn reduced motion on while the page is open.
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduce = motion.matches;
     const css = getComputedStyle(canvas);
     const inks = INKS.map((ink) => (ink ? `rgb(${css.getPropertyValue(`--color-${ink[0]}`)} / ${ink[1]})` : ""));
     // The opening starts when the band is first seen, not when it mounts below the fold.
@@ -98,6 +100,12 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
       if (reduce) resume();
     };
 
+    const onMotionChange = () => {
+      reduce = motion.matches;
+      dirty = true;
+      resume();
+    };
+
     const resize = new ResizeObserver((entries) => {
       const entry = entries[entries.length - 1];
       const width = entry.contentRect.width;
@@ -135,6 +143,7 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
     }
     visibility.observe(canvas);
     document.addEventListener("visibilitychange", resume);
+    motion.addEventListener("change", onMotionChange);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
     return () => {
@@ -142,6 +151,7 @@ export function SealedField({ sealed = DEFAULT_FIELD.sealed, rows = 12, classNam
       resize.disconnect();
       visibility.disconnect();
       document.removeEventListener("visibilitychange", resume);
+      motion.removeEventListener("change", onMotionChange);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };

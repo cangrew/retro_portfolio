@@ -44,7 +44,8 @@ describe("SealedField lifecycle", () => {
     }
     vi.stubGlobal("ResizeObserver", FakeObserver);
     vi.stubGlobal("IntersectionObserver", FakeObserver);
-    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    const media = { matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal("matchMedia", () => media);
     const request = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(7);
     const cancel = vi.spyOn(window, "cancelAnimationFrame");
 
@@ -57,12 +58,19 @@ describe("SealedField lifecycle", () => {
 
     visibility.run([{ isIntersecting: true }]);
     expect(request).toHaveBeenCalledTimes(1);
+
+    // Reduced motion turned on while the page is open: one more frame is asked for, to draw the still.
+    media.matches = true;
+    media.addEventListener.mock.calls[0][1]();
+    expect(request).toHaveBeenCalledTimes(2);
+
     visibility.run([{ isIntersecting: false }]);
     expect(cancel).toHaveBeenLastCalledWith(7);
-    expect(request).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledTimes(2);
 
     unmount();
     expect(resize.disconnect).toHaveBeenCalled();
     expect(visibility.disconnect).toHaveBeenCalled();
+    expect(media.removeEventListener).toHaveBeenCalledWith("change", media.addEventListener.mock.calls[0][1]);
   });
 });
