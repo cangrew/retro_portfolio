@@ -24,7 +24,7 @@ export interface FieldParams {
   writes: number;
 }
 
-export const DEFAULT_FIELD: FieldParams = { seed: 1793, line: 8, sealed: 0.58, scale: 0.035, drift: 0.07, writes: 0.9 };
+export const DEFAULT_FIELD: FieldParams = { seed: 1801, line: 6, sealed: 0.5, scale: 0.055, drift: 0.06, writes: 0.9 };
 
 export const Cell = { off: 0, plain: 1, cipher: 2, fresh: 3 } as const;
 export type CellKind = (typeof Cell)[keyof typeof Cell];
