@@ -11,6 +11,7 @@ import { Kbd } from "@/components/ui/kbd";
 import { RowList } from "@/components/ui/row-list";
 import { rowClass, rowMuted, rowSubtle } from "@/components/ui/row-styles";
 import { Category } from "@/components/content/category";
+import { SealedField } from "@/components/content/sealed-field";
 import { SocialLinks } from "@/components/content/social-links";
 import { EDUCATION, EXPERIENCE, HERO, SKILLS, type Entry } from "@/data/profile";
 import portrait from "@/public/profile1.jpg";
@@ -49,7 +50,7 @@ function Entries({ entries }: { entries: Entry[] }) {
  */
 function Hero() {
   return (
-    <header className="grid gap-x-10 gap-y-8 border-b border-line pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+    <header className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
       <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start">
         <Image
           src={portrait}
@@ -104,6 +105,8 @@ export default function HomePage() {
       <Analytics />
 
       <Hero />
+      {/* The rule between the introduction and the resume is the page's one effect. */}
+      <SealedField className="mt-8" />
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="min-w-0 space-y-12">

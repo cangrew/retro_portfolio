@@ -35,6 +35,8 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => 
 const FRESH = 0.12;
 /** Lowest plaintext level: keeps a faint lattice lit so the ground is never empty. */
 const FLOOR = 0.1;
+/** Highest plaintext level: under 1, so the densest mass is still perforated. */
+const CEILING = 0.9;
 /** Offset that gives the seal mask its own noise, unrelated to the weather. */
 const MASK_SEED = 7919;
 
@@ -68,11 +70,11 @@ function smoothstep(from: number, to: number, v: number): number {
   return t * t * (3 - 2 * t);
 }
 
-/** The data itself: a slow weather of broad masses, FLOOR..1. */
+/** The data itself: a slow weather of broad masses, FLOOR..CEILING. */
 function plaintext(p: FieldParams, x: number, y: number, t: number): number {
   const [u, v, d] = [x * p.scale, y * p.scale, t * p.drift];
   const n = fbm(p.seed, u + d, v - d * 0.35) + 0.16 * Math.sin(u * 1.3 + v * 0.8 - d * 3);
-  return FLOOR + (1 - FLOOR) * smoothstep(0.34, 0.78, n);
+  return FLOOR + (CEILING - FLOOR) * smoothstep(0.34, 0.95, n);
 }
 
 /** Whether the cache line holding cell x on row y is encrypted at time t. */

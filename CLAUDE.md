@@ -60,6 +60,7 @@ The terminal design system is the root of every page; see `/design` for the live
 - Class strings that server components need (`buttonVariants`, `rowClass`) live in files without "use client" (`button-variants.ts`, `row-styles.ts`). Importing a value from a "use client" module into a server component gives a client reference, not the value.
 - `tokens.test.ts` enforces WCAG AA contrast for every text color.
 - Style: borrow the component style of TUI tools (panels with the title set into the border, accent border on the focused panel, the menu as a top panel of tabs, key hints along the bottom). Never fake app chrome such as window controls or imitation git panels.
+- Sealed Field (`src/lib/sealed-field/field.ts`, drawn by `content/sealed-field.tsx`) is the site's one generative piece: memory as dithered weather, with cache lines sealed into a keystream that re-rolls on every write, and the pointer as an enclave that lifts the seal. It is the band under the homepage hero. Keep it to one per page, token colors only, no caption. The algorithm is pure and seeded; change its look there, with tests.
 - Inside a pane, split content with `Section` (a rule with the title set in), list things with `RowList` rows and a `bg-chrome` header row, and show facts with `KeyValue`. No nested boxes, cards, bevels, glows, marquees, shell-prompt headings or `[x]` corners; popups close with esc, shown as a hint in the bottom border.
 
 ### Site shell
