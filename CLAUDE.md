@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # Dev server with Turbopack (localhost:3000)
 npm run build        # Production build
 npm run lint         # ESLint (next/core-web-vitals + next/typescript)
+npm test             # Vitest, tests under src/ only
 npm run build:content # Build contentlayer2 content (currently unused, see below)
 ```
 

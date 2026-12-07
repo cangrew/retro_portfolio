@@ -14,5 +14,8 @@ node_modules/
 # misc
 .DS_Store
 
+# design checker working files
+.taste-skill/
+
 # source 3D asset (converted to public/models/brain.glb)
 brain3D.3mf
