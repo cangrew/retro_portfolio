@@ -20,7 +20,7 @@ export default function ContactPage() {
                 <a
                   href={href}
                   {...externalProps(href)}
-                  className="group flex min-h-[3.5rem] items-center gap-3 border border-line px-3 py-2.5 text-fg no-underline transition-colors duration-fast hover:border-accent hover:bg-chrome hover:text-fg focus-visible:border-accent"
+                  className="group flex min-h-[3.5rem] items-center gap-3 border border-line px-3 py-2.5 text-fg no-underline transition-[color,background-color,border-color,transform] duration-fast ease-out motion-safe:hover:-translate-y-0.5 hover:border-accent hover:bg-chrome hover:text-fg focus-visible:border-accent"
                 >
                   <Icon aria-hidden className="size-5 shrink-0 text-fg-muted group-hover:text-accent" />
                   <span className="min-w-0 flex-1">

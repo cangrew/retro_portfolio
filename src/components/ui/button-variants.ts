@@ -8,7 +8,9 @@ export const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap select-none",
     "font-mono font-medium leading-none rounded-none border no-underline",
-    "transition-colors duration-fast ease-out",
+    "transition-[color,background-color,border-color,transform] duration-fast ease-out",
+    // Step up on hover, sink on press. Reduced motion keeps the color change only.
+    "motion-safe:hover:-translate-y-px motion-safe:active:translate-y-px",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:cursor-not-allowed disabled:opacity-50 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
     "[&_svg]:size-4 [&_svg]:shrink-0",

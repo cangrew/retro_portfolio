@@ -37,6 +37,8 @@ const designTokens = plugin(({ addBase }) => {
 });
 
 export default {
+  // Hover styles only where a pointer can hover, so nothing sticks after a tap.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -73,8 +75,14 @@ export default {
       ),
       animation: {
         blink: "blink 1s var(--ease-steps) infinite",
+        // Set --enter-step (0, 1, 2…) on each block to stagger it.
+        enter: "enter var(--duration-enter) var(--ease-out) calc(var(--enter-step, 0) * var(--duration-stagger)) both",
       },
       keyframes: {
+        enter: {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to:   { opacity: "1", transform: "none" },
+        },
         blink: {
           "0%, 49%":   { opacity: "1" },
           "50%, 100%": { opacity: "0" },
