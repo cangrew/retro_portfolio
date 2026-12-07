@@ -9,6 +9,7 @@ import { TableOfContents } from "@/components/content/toc";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
 import { tapLink } from "@/components/ui/row-styles";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
@@ -31,6 +32,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound();
 
   const toc = tableOfContents(post.content);
+  const hasToc = toc.length > 1;
   const posts = getAllBlogPosts()
     .filter((p) => p.published)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -39,7 +41,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const older = i >= 0 && i < posts.length - 1 ? posts[i + 1] : undefined;
 
   return (
-    <main className="space-y-8">
+    // Centered in the pane: the text alone, or the text and its contents rail.
+    <main className={cn("mx-auto max-w-prose space-y-8", hasToc && "xl:max-w-reading")}>
       <div className="space-y-4">
         <p className="text-sm">
           <Link href="/blog" className={tapLink}>← blog</Link>
@@ -59,11 +62,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
       </div>
 
-      <div className="grid gap-10 border-t border-line pt-6 xl:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="grid gap-10 border-t border-line pt-6 xl:grid-cols-[minmax(0,1fr)_var(--rail)]">
         <article className="min-w-0 max-w-prose">
           <MarkdownContent markdown={post.content} />
         </article>
-        {toc.length > 1 && (
+        {hasToc && (
           <>
             {/* Small screens: collapsed above the post, so the text comes first. */}
             <details className="order-first border border-line text-sm xl:hidden">

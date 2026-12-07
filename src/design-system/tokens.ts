@@ -166,6 +166,8 @@ export const LAYOUT = {
   "statusbar": { value: "1.5rem", usage: "Height of the bottom status bar" },
   "content-max": { value: "80rem", usage: "Max width of the site frame: top bar, page pane and status bar" },
   "prose-max": { value: "72ch", usage: "Max width of long-form text" },
+  "rail": { value: "22rem", usage: "Width of the side column beside long-form text: details, contents" },
+  "reading-max": { value: "calc(var(--prose-max) + 2.5rem + var(--rail))", usage: "Max width of a reading page: the text, a gap and the rail, centered in the pane" },
 } as const;
 
 /* ── Borders and radii ──────────────────────────────────────────────────── */

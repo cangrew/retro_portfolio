@@ -16,8 +16,9 @@ export default function ContactPage() {
     <main className="space-y-10">
       <PageHeader title="Contact">Reach out on any of these. I usually reply within one to three business days.</PageHeader>
 
-      <Section title="channels" className="max-w-3xl">
-        <ul className="grid gap-3 sm:grid-cols-2">
+      <Section title="channels">
+        {/* Four across once the pane is at full width (80rem plus its margins), so the longest address still fits on one line. */}
+        <ul className="grid gap-3 sm:grid-cols-2 min-[1344px]:grid-cols-4">
           {LINKS.map(({ kind, display, href }) => {
             const Icon = LINK_ICONS[kind];
             const external = isExternal(href);

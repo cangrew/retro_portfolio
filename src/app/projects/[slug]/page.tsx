@@ -57,7 +57,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const LinkIcon = onGithub ? Github : ExternalLink;
 
   return (
-    <main className="space-y-10">
+    // Centered in the pane, so the text and the details rail share the width evenly.
+    <main className="mx-auto max-w-reading space-y-10">
       <div className="space-y-3">
         <p className="text-sm">
           <Link href="/projects" className={tapLink}>← projects</Link>
@@ -83,15 +84,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <img src={project.thumbnail} alt="" className="aspect-[21/9] w-full border border-line object-cover" />
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--rail))]">
         <div className="min-w-0 space-y-10">
           {caseStudy.length > 0 && (
             <Section title="overview">
-              <dl className="grid max-w-prose gap-x-6 gap-y-4 text-sm sm:grid-cols-[6rem_minmax(0,1fr)]">
+              <dl className="grid max-w-prose gap-x-6 gap-y-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
                 {caseStudy.map(([label, value]) => (
                   <div key={label} className="contents">
-                    <dt className="font-bold text-accent">{label}</dt>
-                    <dd className="text-justify leading-relaxed text-fg-muted hyphens-auto">{value}</dd>
+                    <dt className="text-sm font-bold text-accent">{label}</dt>
+                    <dd className="text-justify text-sm leading-relaxed text-fg-muted hyphens-auto">{value}</dd>
                   </div>
                 ))}
               </dl>
