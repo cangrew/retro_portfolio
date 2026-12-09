@@ -37,10 +37,10 @@ function Item({
       value={value}
       keywords={keywords}
       onSelect={onSelect}
-      className="flex cursor-default select-none items-center gap-3 px-3 py-1.5 text-sm text-fg data-[selected=true]:bg-accent data-[selected=true]:text-accent-fg [&[data-selected=true]_.muted]:text-accent-fg/80"
+      className="flex min-w-0 cursor-default select-none items-center gap-3 px-3 py-1.5 text-sm text-fg data-[selected=true]:bg-accent data-[selected=true]:text-accent-fg [&[data-selected=true]_.muted]:text-accent-fg/80"
     >
-      <span className="shrink-0">{command}</span>
-      {label && <span className="muted min-w-0 truncate text-fg-muted">{label}</span>}
+      <span className={label ? "max-w-[55%] shrink-0 truncate" : "min-w-0 truncate"}>{command}</span>
+      {label && <span className="muted min-w-0 flex-1 truncate text-fg-muted">{label}</span>}
       {hint && <span className="muted ml-auto shrink-0 text-xs text-fg-subtle">{hint}</span>}
     </Command.Item>
   );

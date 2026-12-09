@@ -1,0 +1,24 @@
+---
+title: "Nebula's Gate"
+description: Specialty tea storefront and Three.js landing scene backed by the Shopify Storefront API, built with Next.js 16 and TypeScript.
+category: professional
+date: "2026-11-21"
+url: https://www.nebulasgate.com/
+published: true
+private: true
+order: 5
+tags: ["Next.js", "Three.js", "TypeScript", "Shopify", "WebGL"]
+problem: "Nebula's Gate needed a distinctive brand storefront for specialty teas that combines an atmospheric interactive landing page with real e-commerce inventory, brewing guides, a blog, and Shopify checkout."
+approach: "Built a Next.js 16 (App Router) storefront with a single Three.js WebGL canvas on the homepage rendering an orbiting galaxy inside a moon gate alongside instanced olive branches with shader-driven growth, wind sway, gusts, pollen, and falling leaves—plus an automatic SVG fallback (?plants=svg) and a built-in ?perf frame-time/draw-call overlay. Connected products, brewing-guide metaobjects, blog posts, and /api/checkout to the Shopify Storefront API with a browser-persisted cart and sample-catalog fallback."
+results: "Delivered a live storefront covering shop, product pages, cart, brewing guide, brand story, and blog that runs cleanly with or without WebGL and switches directly onto live Shopify checkout once store credentials are configured."
+---
+
+Brand website and headless e-commerce storefront for **Nebula's Gate**, a specialty tea company.
+
+## Architecture
+
+- **Single-canvas Three.js landing scene:** `scene/galaxy.js` and `scene/plants.js` share one WebGL canvas and frame loop to draw the orbiting galaxy inside the moon gate alongside instanced olive branches with shader-driven growth, wind gusts, hover response, pollen, and falling leaves.
+- **Graceful fallbacks & profiling:** Includes a still SVG fallback (`?plants=svg`) when WebGL is unavailable, a single-fade intro option (`?intro=fade`), and an on-device `?perf` readout reporting live frame times and draw calls.
+- **Headless Shopify Storefront integration:** Reads catalog products, subscription options, blog posts, and brewing-guide metaobjects from the Shopify Storefront API, keeps cart state in the browser (`CartProvider`), and hands off to Shopify checkout via `/api/checkout`—with a complete local sample catalog (`lib/sample-products.ts`) so the storefront stays functional before store credentials are connected.
+
+Built with Next.js 16 (App Router), React 19, TypeScript, Three.js, and the Shopify Storefront API.

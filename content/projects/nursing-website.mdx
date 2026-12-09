@@ -1,0 +1,24 @@
+---
+title: "nursing. Band Website"
+description: Myspace-styled band website and password-protected CMS for nursing., built with Next.js 16 and Vercel Blob.
+category: professional
+date: "2026-08-31"
+url: https://www.nursingismyfriend.com/
+published: true
+private: true
+tags: ["Next.js", "React", "TypeScript", "Vercel Blob"]
+problem: "A Central Florida indie/softpunk band wanted a custom Myspace-era site that members could update themselves—shows, tracks, gallery photos, merch, and profile sections—without touching code or maintaining a database server."
+approach: "Built a dynamically rendered Next.js 16 (App Router) site paired with a password-protected /admin editor secured by signed session cookies. Admin saves write immutable timestamped JSON documents to Vercel Blob (retaining the last 10 versions for rollback) and upload media straight to Blob CDN, with a local filesystem driver for development and testing."
+results: "Band members can edit every public section—profile, members, tracks, shows, gallery, merch, comments, and marquee—and see changes live on the next request, backed by Vitest unit and integration tests."
+---
+
+A Myspace-styled website for **nursing.**, a four-piece indie/softpunk band from Central Florida, paired with a self-contained editor so non-technical band members can update the site directly.
+
+## Architecture
+
+- **Dynamic SSR with zero external database:** Public pages render dynamically from a single versioned content document, falling back cleanly to repository defaults when storage is empty.
+- **Versioned Vercel Blob storage:** Each admin save writes an immutable timestamped snapshot (`content/content-<ts>.json`), keeping the last 10 versions for rollback while serving uploaded images from Vercel Blob CDN. Local development uses a `.data/` filesystem driver behind the same storage interface.
+- **Custom `/admin` CMS:** Password login with HMAC-signed session cookies covering profile fields, bio/members, album tracks, upcoming shows, gallery uploads, merch items, guestbook comments, and marquee copy.
+- **Verification:** Covered by a Vitest unit and integration test suite (`npm test`) and ESLint checks.
+
+Built with Next.js 16 (App Router), React 19, TypeScript, and Vercel Blob.

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { SealedField, sealAt } from "../sealed-field";
 
 describe("sealAt", () => {
@@ -59,14 +59,23 @@ describe("SealedField lifecycle", () => {
     visibility.run([{ isIntersecting: true }]);
     expect(request).toHaveBeenCalledTimes(1);
 
+    // Pause button toggles aria-pressed and requests one final still frame.
+    const pauseBtn = screen.getByRole("button", { name: /pause animation/i });
+    expect(pauseBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(pauseBtn);
+    expect(screen.getByRole("button", { name: /resume animation/i })).toHaveAttribute("aria-pressed", "true");
+    expect(request).toHaveBeenCalledTimes(2);
+
     // Reduced motion turned on while the page is open: one more frame is asked for, to draw the still.
     media.matches = true;
-    media.addEventListener.mock.calls[0][1]();
-    expect(request).toHaveBeenCalledTimes(2);
+    act(() => {
+      media.addEventListener.mock.calls[0][1]();
+    });
+    expect(request).toHaveBeenCalledTimes(3);
 
     visibility.run([{ isIntersecting: false }]);
     expect(cancel).toHaveBeenLastCalledWith(7);
-    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenCalledTimes(3);
 
     unmount();
     expect(resize.disconnect).toHaveBeenCalled();

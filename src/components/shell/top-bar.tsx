@@ -33,8 +33,10 @@ export function TopBar({ focused }: { focused: boolean }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex items-baseline gap-1.5 px-2 py-1 text-sm no-underline outline-none",
-                    active ? "bg-accent font-bold text-accent-fg" : "text-fg hover:bg-chrome focus-visible:bg-chrome",
-                    "focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent",
+                    active
+                      ? "bg-accent font-bold text-accent-fg focus-visible:outline-fg"
+                      : "text-fg hover:bg-chrome focus-visible:bg-chrome focus-visible:outline-accent",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1",
                   )}
                 >
                   <span aria-hidden className={active ? "text-accent-fg" : "text-fg-subtle"}>

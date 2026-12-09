@@ -10,7 +10,7 @@ import { KeyValue } from "@/components/ui/key-value";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { TableOfContents } from "@/components/content/toc";
 import { tableOfContents } from "@/util/toc";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, FileText, Github } from "lucide-react";
 import { pageMeta } from "@/util/meta";
 import { tapLink } from "@/components/ui/row-styles";
 
@@ -21,14 +21,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project || !project.published) return { title: "Project Not Found" };
   return pageMeta({ title: project.title, description: project.description, path: `/projects/${project.slug}` });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) notFound();
+  if (!project || !project.published) notFound();
 
   const details = [
     ["date", project.date.slice(0, 10)],
@@ -37,12 +37,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       ? [
           [
             "link",
-            <a key="u" href={project.url} target="_blank" rel="noopener noreferrer" className="break-all">
+            <a key="u" href={project.url} target="_blank" rel="noopener noreferrer" className="break-words">
               {project.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
             </a>,
           ] as const,
         ]
-      : []),
+      : project.private
+        ? [["source", <span key="s" className="text-fg-muted">private repository</span>] as const]
+        : []),
     ...(project.tags?.length ? [["tags", <Tags key="t" tags={project.tags} />] as const] : []),
   ] as const;
 
@@ -54,7 +56,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const toc = tableOfContents(project.content);
   const onGithub = project.url?.includes("github.com");
-  const LinkIcon = onGithub ? Github : ExternalLink;
+  const isPaper = project.url?.includes("doi.org") || project.url?.includes("ieeexplore.ieee.org");
+  const LinkIcon = onGithub ? Github : isPaper ? FileText : ExternalLink;
+  const linkLabel = onGithub ? "view source" : isPaper ? "read paper" : "visit site";
 
   return (
     // Centered in the pane, so the text and the details rail share the width evenly.
@@ -69,7 +73,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             project.url && (
               <a href={project.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "primary" })}>
                 <LinkIcon aria-hidden />
-                {onGithub ? "view source" : "visit site"}
+                {linkLabel}
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             )
@@ -92,7 +96,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {caseStudy.map(([label, value]) => (
                   <div key={label} className="contents">
                     <dt className="text-sm font-bold text-accent">{label}</dt>
-                    <dd className="text-justify text-sm leading-relaxed text-fg-muted hyphens-auto">{value}</dd>
+                    <dd className="text-sm leading-relaxed text-fg-muted">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -104,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {project.images.map((img) => (
                   <li key={img.src}>
                     <figure className="space-y-2">
-                      <a href={img.src} className="block no-underline">
+                      <a href={img.src} target="_blank" rel="noopener noreferrer" className="block no-underline">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img.src} alt={img.alt} loading="lazy" className="aspect-video w-full border border-line bg-pane object-cover hover:border-accent" />
                         <span className="sr-only">Open full size</span>

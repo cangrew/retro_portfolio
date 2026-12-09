@@ -1,12 +1,22 @@
 ---
 title: memcached-pmo
-description: A fork of Memcached adapted to use Persistent Memory Objects (PMOs) for durability and reduced recovery time.
+description: Fork of Memcached adapted to store key-value items in Persistent Memory Objects (PMOs) for crash durability and faster recovery.
 category: research
 date: "2023-11-07"
-url: https://github.com/cangrew/memcached-pmo
 published: true
+private: true
+order: 2
 tags: ["C", "Persistent Memory", "Systems", "Memory Systems"]
+problem: "Standard Memcached holds cached key-value data purely in volatile DRAM, so restarts lose the entire cache and force cold-start warmups against backend storage."
+approach: "Modified the C Memcached codebase to map and manage key-value structures inside Persistent Memory Objects (PMOs), integrating persistent allocation and attach/detach semantics directly into Memcached's memory layer."
+results: "Produced a persistent Memcached research workload used in UCF's persistent memory systems lab to study crash recovery and PMO protection overhead."
 ---
 
-A fork of Memcached made to work with Persistent Memory Objects.
-    
+A C fork of **Memcached** adapted to back key-value storage with **Persistent Memory Objects (PMOs)** for crash durability and reduced recovery time after restarts.
+
+## Overview
+
+- **Persistent cache layer:** Replaces volatile slab storage paths with PMO-backed allocations so cached state survives process restarts without rebuilding from scratch.
+- **Systems research workload:** Built as an application-level benchmark for persistent memory and memory-protection experiments in our computer architecture lab at UCF.
+
+The lab fork is maintained in a private research repository.

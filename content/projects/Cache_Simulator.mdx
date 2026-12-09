@@ -3,8 +3,8 @@ title: Cache Simulator
 description: Multi-level cache hierarchy simulator with configurable replacement policies, write policies, and inclusion properties.
 category: research
 date: "2025-01-21"
-url: https://github.com/cangrew/Cache_Simulator
 published: true
+private: true
 tags: ["C++", "Simulation", "Computer Architecture", "Memory Systems"]
 problem: "Understanding cache hierarchy behavior requires a flexible simulator supporting varied configurations (different sizes, associativity, replacement policies, and inclusion properties) to evaluate tradeoffs before committing to hardware designs."
 approach: "Built a trace-driven simulator in C++ accepting 8 command-line parameters. Implemented LRU and FIFO replacement policies, write-back with write-allocate, and both inclusive and non-inclusive multi-level cache hierarchies."
@@ -16,7 +16,7 @@ CacheSim is a cache hierarchy simulator written in C++ designed to model multi-l
 ## Features
 - **Flexible Cache Configurations**: Supports multiple levels of cache (L1 and L2) with configurable parameters such as size, associativity, and block size.
 - **Replacement Policies**: Implements **LRU (Least Recently Used)** and **FIFO (First In First Out)**
-- **Write Policy**: Uses **Write-Back with Write-Allocate (WBWA)**, ensuring efficient memory operations and reduced write latency.
+- **Write Policy**: Uses **Write-Back with Write-Allocate (WBWA)** to reduce write traffic to lower memory levels.
 - **Multi-Level Cache Simulation**: Models **inclusive and non-inclusive** caching strategies to explore different memory hierarchy designs.
 
 ## Simulation Workflow
@@ -28,7 +28,7 @@ CacheSim is a cache hierarchy simulator written in C++ designed to model multi-l
 3. **Performance Evaluation**: Computes **L1 and L2 miss rates, writeback counts, and total memory traffic**.
 4. **Graph Generation**: Produces plots analyzing cache performance for different configurations.
 
-This simulator is an essential tool for evaluating cache efficiency, helping optimize memory hierarchy designs for real-world applications. Closed source until end of semester.
+The repository is kept private for coursework integrity; full architecture and workflow details are documented above.
 
 
     

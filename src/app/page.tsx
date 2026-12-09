@@ -13,9 +13,9 @@ import { RowList } from "@/components/ui/row-list";
 import { rowClass, rowMuted, rowSubtle, tapLink } from "@/components/ui/row-styles";
 import { Category } from "@/components/content/category";
 import { SealedField } from "@/components/content/sealed-field";
-import { SocialLinks } from "@/components/content/social-links";
+import { SocialLinks, externalProps } from "@/components/content/social-links";
 import { EDUCATION, EXPERIENCE, HERO, LINKS, SITE, SKILLS, type Entry } from "@/data/profile";
-import portrait from "@/public/profile1.jpg";
+import portrait from "@/public/profile-dark.jpg";
 
 const OWNER = "Andres Delgado";
 
@@ -35,6 +35,11 @@ const PERSON = {
 export const metadata = pageMeta({ description: SITE.description, path: "/" });
 
 const byDate = <T extends { date: string }>(a: T, b: T) => new Date(b.date).getTime() - new Date(a.date).getTime();
+const byFeatured = <T extends { order?: number; date: string }>(a: T, b: T) => {
+  const ao = a.order ?? Number.POSITIVE_INFINITY;
+  const bo = b.order ?? Number.POSITIVE_INFINITY;
+  return ao !== bo ? ao - bo : byDate(a, b);
+};
 
 function Entries({ entries }: { entries: Entry[] }) {
   return (
@@ -93,7 +98,19 @@ function Hero() {
             </p>
           </div>
           <p className="max-w-prose animate-enter leading-relaxed text-fg-muted [--enter-step:1]">{HERO.summary}</p>
-          <SocialLinks primary="email" className="animate-enter [--enter-step:2]" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 animate-enter [--enter-step:2]">
+            <SocialLinks only={["email", "resume"]} primary="email" />
+            <ul className="flex items-center gap-4 text-sm lg:hidden" aria-label="Profiles">
+              {LINKS.filter((l) => l.kind === "github" || l.kind === "linkedin").map((l) => (
+                <li key={l.kind}>
+                  <a href={l.href} {...externalProps(l.href)} className={tapLink}>
+                    {l.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -114,7 +131,7 @@ function Hero() {
  * Projects and Blog have their own pages for the full lists.
  */
 export default function HomePage() {
-  const allProjects = getAllProjects().filter((p) => p.published).sort(byDate);
+  const allProjects = getAllProjects().filter((p) => p.published).sort(byFeatured);
   const allPosts = getAllBlogPosts().filter((p) => p.published).sort(byDate);
   const publications = getAllPublications();
   const projects = allProjects.slice(0, 6);
@@ -129,7 +146,6 @@ export default function HomePage() {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="min-w-0 space-y-12">
-
           <Section id="experience" title="experience">
             <Entries entries={EXPERIENCE} />
           </Section>
@@ -162,51 +178,6 @@ export default function HomePage() {
               ))}
             </ol>
           </Section>
-
-          <Section id="projects" title="projects" meta={`${projects.length} of ${allProjects.length}`}>
-            <RowList>
-              {projects.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/projects/${p.slug}`} className={`${rowClass} grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_6.5rem]`}>
-                    <span className="font-medium sm:truncate">{p.title}</span>
-                    <span className={`truncate text-xs sm:text-sm ${rowMuted}`}>{p.description}</span>
-                    <Category category={p.category} className="hidden text-right text-xs group-focus-visible:text-accent-fg sm:block" />
-                  </Link>
-                </li>
-              ))}
-            </RowList>
-            <p className="mt-3 text-xs text-fg-subtle">
-              <Link href="/projects" className={tapLink}>all projects</Link> <Kbd className="max-md:hidden">2</Kbd>
-            </p>
-          </Section>
-
-
-          {posts.length > 0 && (
-            <Section id="writing" title="writing" meta={`${posts.length} of ${allPosts.length}`}>
-              <RowList>
-                {posts.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/blog/${p.slug}`} className={`${rowClass} grid grid-cols-[6.5rem_minmax(0,1fr)]`}>
-                      <span className={rowSubtle}>{p.date.slice(0, 10)}</span>
-                      <span className="sm:truncate">{p.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </RowList>
-              <p className="mt-3 text-xs text-fg-subtle">
-                <Link href="/blog" className={tapLink}>all posts</Link> <Kbd className="max-md:hidden">3</Kbd>
-              </p>
-            </Section>
-          )}
-
-          {/* The hero covers the work; this is the rest of the person. */}
-          <Section id="about" title="outside the lab">
-            <p className="max-w-prose leading-relaxed text-fg-muted">
-              I came to the PhD straight from my bachelor&apos;s. Outside research I play classical and electric guitar
-              (metal and hardcore, mostly), read a lot of science fiction, and keep up with philosophy and religion.
-              I&apos;m an alumnus of Phi Mu Alpha Sinfonia, Mu Eta chapter, where I served as chapter president.
-            </p>
-          </Section>
         </div>
 
         <aside className="min-w-0 space-y-12">
@@ -219,12 +190,62 @@ export default function HomePage() {
         </aside>
       </div>
 
+      <div className="mt-12 space-y-12">
+        <Section id="projects" title="projects" meta={`${projects.length} of ${allProjects.length}`}>
+          <RowList>
+            {projects.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/projects/${p.slug}`} className={`${rowClass} grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_6.5rem]`}>
+                  <span className="font-medium sm:truncate">{p.title}</span>
+                  <span className={`line-clamp-2 text-sm sm:truncate ${rowMuted}`}>{p.description}</span>
+                  <Category category={p.category} className="hidden text-right text-xs group-focus-visible:text-accent-fg sm:block" />
+                </Link>
+              </li>
+            ))}
+          </RowList>
+          <p className="mt-3 text-xs text-fg-subtle">
+            <Link href="/projects" className={tapLink}>all projects</Link> <Kbd className="max-md:hidden">2</Kbd>
+          </p>
+        </Section>
+
+        {posts.length > 0 && (
+          <Section
+            id="writing"
+            title="writing"
+            meta={posts.length === allPosts.length ? `${allPosts.length} post${allPosts.length === 1 ? "" : "s"}` : `${posts.length} of ${allPosts.length}`}
+          >
+            <RowList>
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className={`${rowClass} grid grid-cols-[6.5rem_minmax(0,1fr)]`}>
+                    <span className={rowSubtle}>{p.date.slice(0, 10)}</span>
+                    <span className="sm:truncate">{p.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </RowList>
+            <p className="mt-3 text-xs text-fg-subtle">
+              <Link href="/blog" className={tapLink}>all posts</Link> <Kbd className="max-md:hidden">3</Kbd>
+            </p>
+          </Section>
+        )}
+
+        {/* The hero covers the work; this is the rest of the person. */}
+        <Section id="about" title="outside the lab">
+          <p className="max-w-prose leading-relaxed text-fg-muted">
+            I came to the PhD straight from my bachelor&apos;s. Outside research I play classical and electric guitar
+            (metal and hardcore, mostly), read a lot of science fiction, and keep up with philosophy and religion.
+            I&apos;m an alumnus of Phi Mu Alpha Sinfonia, Mu Eta chapter, where I served as chapter president.
+          </p>
+        </Section>
+      </div>
+
       {/* The page ends the way it began: with a way to reach him. */}
       <Section id="contact" title="contact" className="mt-12">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <p className="max-w-prose text-fg-muted">Email is the fastest way to reach me. I usually reply within one to three business days.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <SocialLinks only={["email"]} primary="email" />
+            <SocialLinks primary="email" />
             <p className="text-xs text-fg-subtle">
               <Link href="/contact" className={tapLink}>all channels</Link> <Kbd className="max-md:hidden">4</Kbd>
             </p>

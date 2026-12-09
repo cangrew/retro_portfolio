@@ -42,7 +42,7 @@ export function FilterChips({
             aria-pressed={active}
             onClick={() => onChange(active ? null : o.value)}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 border px-2.5 max-md:h-11 font-mono text-xs transition-[color,background-color,border-color,transform] duration-fast motion-safe:active:translate-y-px",
+              "inline-flex h-11 items-center gap-1.5 border px-2.5 md:h-8 font-mono text-xs transition-[color,background-color,border-color,transform] duration-fast motion-safe:active:translate-y-px",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               active
                 ? "border-accent bg-accent text-accent-fg"

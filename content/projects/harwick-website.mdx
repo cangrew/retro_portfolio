@@ -1,0 +1,25 @@
+---
+title: Harwick Band Website
+description: Band site for Harwick with an animated starfield, hyperspace route transitions, and an Astro 7 SSR architecture that ships zero React to public visitors.
+category: professional
+date: "2026-11-06"
+url: https://www.harwick.net/
+published: true
+private: true
+order: 6
+tags: ["Astro", "TypeScript", "React", "Vercel Blob", "Playwright"]
+problem: "Harwick needed a space-themed band website with smooth starfield transitions across pages, fast server-rendered loads, and an admin panel for non-technical editors to manage tour dates, music, gallery photos, and merch."
+approach: "Built the site on Astro 7 with server-side rendering on Vercel. Public routes ship plain HTML, CSS, and a persisted <harwick-starfield> canvas across Astro ClientRouter swaps—zero React and zero Tailwind on public pages. Isolated React 19 islands, Tailwind CSS, Radix UI, and dnd-kit drag-and-drop sorting strictly inside the password-protected /admin panel, backed by Vercel Blob."
+results: "Public visitors get full SSR documents that work without JavaScript and transition through a single continuous hyperspace starfield when JS is enabled, verified by unit tests plus Playwright E2E and accessibility suites."
+---
+
+Band website for **Harwick**, combining an interactive starfield and hyperspace page transitions with a password-protected CMS built for non-technical editors.
+
+## Architecture
+
+- **Zero-React public pages:** Every public route (`/`, `/tour`, `/gallery`, `/music`, `/merch`, `/contact`) is server-rendered by Astro 7 with no React runtime and no Tailwind stylesheet shipped to visitors.
+- **Continuous starfield transitions:** With JavaScript enabled, Astro's `ClientRouter` fetches the next SSR document while persisting the single `<harwick-starfield>` canvas element—holding the hyperspace warp until the destination route is ready and letting Astro own history, scroll, and route announcements.
+- **Isolated admin CMS:** React 19 islands load only under `/admin`, pairing Radix UI primitives, `react-dropzone`, and `@dnd-kit` drag-and-drop reordering for tours, gallery, music, and merch, persisted to Vercel Blob.
+- **Automated testing:** Includes Node unit tests, build-output verification, and Playwright end-to-end and accessibility specs.
+
+Built with Astro 7, TypeScript, React 19 (admin islands), Vercel Blob, and Playwright.

@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) return { title: "Post Not Found" };
+  if (!post || !post.published) return { title: "Post Not Found" };
   return pageMeta({ title: post.title, description: post.description, path: `/blog/${post.slug}`, article: { date: post.date, tags: post.tags } });
 }
 
@@ -29,7 +29,7 @@ function formatDate(date: string) {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) notFound();
+  if (!post || !post.published) notFound();
 
   const toc = tableOfContents(post.content);
   const hasToc = toc.length > 1;

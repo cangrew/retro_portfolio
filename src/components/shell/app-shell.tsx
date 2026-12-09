@@ -55,9 +55,9 @@ export function AppShell({ index, children }: { index: SearchIndex; children: Re
           title={<PathLabel aria-hidden />}
           focused={!navFocused}
           padding="none"
-          className="min-h-[calc(100dvh-3rem-var(--statusbar)-var(--pane-gap)*3)] outline-none lg:min-h-[calc(100dvh-7rem-var(--statusbar))]"
+          className="outline-none"
         >
-          <div className="px-3 pb-6 pt-6 sm:px-pane-padding">{children}</div>
+          <div className="px-3 pb-8 pt-6 sm:px-pane-padding">{children}</div>
         </Pane>
       </div>
       <KeyHints />

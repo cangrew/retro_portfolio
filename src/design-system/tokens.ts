@@ -190,8 +190,8 @@ export const RADII = {
 export const DURATIONS = {
   instant: { value: "0ms", usage: "Tab and theme switches" },
   fast: { value: "100ms", usage: "Hover and press feedback, tooltips" },
-  base: { value: "160ms", usage: "Menus and dialogs opening" },
-  slow: { value: "240ms", usage: "Page transitions" },
+  base: { value: "160ms", usage: "Menus, dialogs, page transitions" },
+  slow: { value: "240ms", usage: "Larger surface transitions" },
   enter: { value: "420ms", usage: "The homepage hero entering on load" },
   stagger: { value: "60ms", usage: "Delay between hero blocks, in reading order" },
 } as const;

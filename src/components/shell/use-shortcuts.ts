@@ -44,7 +44,8 @@ export function useShortcuts() {
         case ":":
         case "/":
           e.preventDefault();
-          setPaletteOpen(true);
+          // Defer opening by one frame so the trigger keystroke never lands in the focused input.
+          requestAnimationFrame(() => setPaletteOpen(true));
           break;
         case "?":
           e.preventDefault();

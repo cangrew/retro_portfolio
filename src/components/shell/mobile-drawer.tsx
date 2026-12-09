@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Drawer } from "@base-ui/react/drawer";
 import { cn } from "@/lib/utils";
+import { LINK_ICONS, LINK_NAMES, externalProps, isExternal } from "@/components/content/social-links";
+import { LINKS } from "@/data/profile";
 import { PAGES, pageForPath } from "./site-map";
 import { useShell } from "./shell-context";
 
@@ -43,7 +45,7 @@ export function MobileDrawer({ className }: { className?: string }) {
               <div className="flex items-center gap-2 px-3 pb-1 pt-3 text-xs">
                 <Drawer.Title className="shrink-0 font-bold text-accent">pages</Drawer.Title>
                 <span aria-hidden className="h-px flex-1 bg-line" />
-                <Drawer.Close aria-label="Close navigation" className="-my-2 shrink-0 px-1 py-2 text-fg-subtle hover:text-fg">
+                <Drawer.Close aria-label="Close navigation" className="-my-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-2 text-fg-subtle hover:text-fg">
                   close
                 </Drawer.Close>
               </div>
@@ -70,6 +72,31 @@ export function MobileDrawer({ className }: { className?: string }) {
                   })}
                 </ul>
               </nav>
+              <div className="mt-4 flex items-center gap-2 px-3 pb-1 text-xs">
+                <span className="shrink-0 font-bold text-fg-subtle">links</span>
+                <span aria-hidden className="h-px flex-1 bg-line" />
+              </div>
+              <ul className="py-1" aria-label="Links">
+                {LINKS.map((l) => {
+                  const Icon = LINK_ICONS[l.kind];
+                  const external = isExternal(l.href);
+                  return (
+                    <li key={l.kind}>
+                      <a
+                        href={l.href}
+                        {...externalProps(l.href)}
+                        onClick={() => setDrawerOpen(false)}
+                        className="flex min-h-11 items-center gap-2.5 px-3 py-2.5 text-sm text-fg no-underline hover:bg-chrome"
+                      >
+                        <Icon aria-hidden className="size-4 shrink-0 text-fg-muted" />
+                        <span className="flex-1">{LINK_NAMES[l.kind]}</span>
+                        {external && <span aria-hidden className="text-xs text-fg-subtle">↗</span>}
+                        {external && <span className="sr-only">(opens in a new tab)</span>}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </Drawer.Content>
           </Drawer.Popup>
         </Drawer.Viewport>

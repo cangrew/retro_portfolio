@@ -1,14 +1,25 @@
 ---
 title: pmo-benchmarking
-description: Benchmarking suite for evaluating Persistent Memory Object (PMO) performance across different workloads and configurations.
+description: C benchmarking suite porting LMDB, WHISPER, RAMspeed/SMP, and numeric kernels to measure Persistent Memory Object (PMO) performance for LOaPP (IEEE SEED 2024).
 category: research
 date: "2023-02-27"
-url: https://github.com/derrickgreenspan/pmo-benchmarking
+url: https://doi.org/10.1109/SEED61283.2024.00023
 published: true
+private: true
+order: 1
 tags: ["C", "Benchmarking", "Persistent Memory", "Systems"]
+problem: "Evaluating Persistent Memory Object (PMO) designs and at-rest protection schemes requires realistic, repeatable workloads spanning key-value stores, memory-bandwidth kernels, and compute-heavy matrices."
+approach: "Ported real-world and synthetic C benchmarks to PMO memory semantics—including LMDB (liblmdb), WHISPER (kv-echo, mnemosyne, nstore), RAMspeed/SMP (fltmark, fltmem, intmark, intmem), Tiled Matrix Multiplication, and 2D Convolution / Cholesky / Gauss / LU Decomposition kernels—paired with automated runner and plotting scripts."
+results: "Used to evaluate persistent memory workloads and at-rest PMO protection overhead in our IEEE SEED 2024 publication, LOaPP."
 ---
 
-[![](/pmo-benchmarking.png)](https://github.com/derrickgreenspan/pmo-benchmarking)
+A C benchmarking suite built to evaluate **Persistent Memory Object (PMO)** performance and protection overhead across diverse workloads, developed alongside our persistent memory systems research at UCF for [LOaPP (IEEE SEED 2024)](https://doi.org/10.1109/SEED61283.2024.00023).
 
-No description provided.
-    
+## Ported Benchmarks
+
+- **Key-Value & Persistence Suites:** **LMDB (`liblmdb`)** and **WHISPER** (`kv-echo`, `mnemosyne`, `nstore`).
+- **Memory Bandwidth:** **RAMspeed/SMP** (`fltmark`, `fltmem`, `intmark`, `intmem`) plus `allocspeed`.
+- **Compute Kernels:** **Tiled Matrix Multiplication (TMM)** and microbenchmarks for **2D Convolution**, **Cholesky**, **Gauss**, and **LU Decomposition**.
+- **Automation:** Includes a unified `benchmark-runner` harness and Python plotting scripts (`graph.py`) to compare protection configurations.
+
+The benchmark repository is private to the UCF research group; full evaluation results are published in the [IEEE SEED 2024 paper](https://doi.org/10.1109/SEED61283.2024.00023).

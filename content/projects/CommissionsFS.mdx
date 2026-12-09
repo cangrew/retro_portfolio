@@ -1,11 +1,23 @@
 ---
 title: CommissionsFS
-description: A custom CRM that parses insurance commission statements, overwrites and policy statements.
+description: Custom Python CRM and SQLite pipeline that parses insurance commission statements, overrides, and policy records for Findway Solutions.
 category: professional
 date: "2023-08-08"
-url: https://github.com/cangrew/CommissionsFS
 published: true
-tags: ["Python", "CRM", "Data Processing"]
+private: true
+order: 4
+tags: ["Python", "SQLite", "CRM", "Data Processing"]
+problem: "Findway Solutions tracked insurance commission statements, overrides, and policy records across manual Excel spreadsheets, creating slow reconciliation cycles and frequent formatting errors."
+approach: "Designed a custom Python desktop CRM backed by a structured SQLite schema (dbinit.sql) that ingests carrier commission statements, normalizes override and policy records, and exposes searchable agency reporting."
+results: "Replaced Findway Solutions' manual Excel workflow with a single relational database pipeline that the organization runs on for daily commission tracking."
 ---
 
-A Custom CRM application used to parse insurance commission statements, overwrites and policy statements.
+A custom Python CRM built for **Findway Solutions** to ingest insurance commission statements, overrides, and policy statements, moving the agency off manual Excel spreadsheets onto a structured relational database.
+
+## Key Capabilities
+
+- **Statement ingestion pipeline:** Parses heterogeneous carrier commission and override statements into normalized relational tables (`dbinit.sql` / SQLite).
+- **Policy & override reconciliation:** Tracks agent commissions, override splits, and historical policy records in one queryable store rather than disconnected workbooks.
+- **Production internal tool:** Packaged with one-step Windows scripts (`build.bat`, `run.bat`) for day-to-day operations by non-technical agency staff.
+
+Source code is proprietary to Findway Solutions and kept in a private repository.

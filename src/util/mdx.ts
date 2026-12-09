@@ -41,6 +41,7 @@ function mapProject(
     content,
     url: data.url ? String(data.url) : undefined,
     private: Boolean(data.private ?? true),
+    order: typeof data.order === 'number' && Number.isFinite(data.order) ? data.order : undefined,
     tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     thumbnail: data.thumbnail ? String(data.thumbnail) : undefined,
     images: parseImages(data.images),

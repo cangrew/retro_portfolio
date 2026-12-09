@@ -17,12 +17,11 @@ export const HERO = {
   location: "Orlando, FL",
   summary:
     "I find out what confidential computing really costs. I model memory encryption and trusted execution in gem5 full-system simulations run at scale on Azure, and write Linux kernel modules for persistent memory over CXL. On the industry side, I designed the commissions system Findway Solutions runs on and moved them off Excel.",
-  /** One line each, newest first. Shown beside the intro. */
+  /** Non-duplicated high-signal coordinates shown beside the intro. */
   highlights: [
-    ["research", "Graduate Research Assistant, UCF · 2024–now"],
-    ["industry", "Developer / Data Analyst, Findway Solutions · 2023–now"],
+    ["focus", "Memory encryption, TEEs, persistent memory over CXL"],
+    ["methods", "gem5 full-system on Azure · Linux kernel modules"],
     ["published", "LOaPP, IEEE SEED 2024"],
-    ["education", "PhD CS (in progress) · BS CS + Math minor, UCF 2023"],
     ["languages", "English, Spanish, French"],
   ],
 } as const;

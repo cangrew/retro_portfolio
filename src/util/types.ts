@@ -20,6 +20,7 @@ export interface ProjectImage {
 export interface Project extends BaseContent {
   url?: string
   private?: boolean
+  order?: number
   tags?: string[]
   thumbnail?: string
   images?: ProjectImage[]

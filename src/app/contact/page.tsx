@@ -17,8 +17,7 @@ export default function ContactPage() {
       <PageHeader title="Contact">Reach out on any of these. I usually reply within one to three business days.</PageHeader>
 
       <Section title="channels">
-        {/* Four across once the pane is at full width (80rem plus its margins), so the longest address still fits on one line. */}
-        <ul className="grid gap-3 sm:grid-cols-2 min-[1344px]:grid-cols-4">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {LINKS.map(({ kind, display, href }) => {
             const Icon = LINK_ICONS[kind];
             const external = isExternal(href);
@@ -32,7 +31,7 @@ export default function ContactPage() {
                   <Icon aria-hidden className="size-5 shrink-0 text-fg-muted group-hover:text-accent" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold">{LINK_NAMES[kind]}</span>
-                    <span className="block break-all text-xs text-fg-muted">{display}</span>
+                    <span className="block break-words text-xs text-fg-muted">{display}</span>
                   </span>
                   <span aria-hidden className="text-fg-subtle group-hover:text-accent">
                     {external ? "↗" : "→"}
